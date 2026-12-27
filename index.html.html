@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Quản trị học" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232563eb%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22 fill=%22white%22>Q</text></svg>" />
+  <title>Ôn tập trắc nghiệm Quản trị học</title>
+  <style>
+    :root {
+      --background: #f5f6f8;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e5e7eb;
+      --border: #d7dce3;
+      --foreground: #111827;
+      --muted-foreground: #5b6472;
+      --placeholder: #8a94a6;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #eef2ff;
+      --link: #2563eb;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    html.dark {
+      --background: #0f172a;
+      --content: #111c33;
+      --card: #16223a;
+      --card-border: #253451;
+      --border: #2f4266;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --accent: #1e2f4f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+    }
+    /* Minimal Tailwind-compatible utility classes for 100% offline use */
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; background: var(--background); color: var(--foreground); }
+    button, input, select { font: inherit; color: inherit; }
+    button { background-color: transparent; border-width: 0; }
+    .max-w-4xl { max-width: 56rem; } .max-w-2xl { max-width: 42rem; } .max-w-xl { max-width: 36rem; } .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; } .mt-auto { margin-top: auto; } .mt-0\.5 { margin-top: 2px; } .mt-1 { margin-top: 4px; } .mr-1\.5 { margin-right: 6px; }
+    .w-full { width: 100%; } .w-7 { width: 1.75rem; } .w-6 { width: 1.5rem; } .w-5 { width: 1.25rem; } .w-4 { width: 1rem; } .w-3\.5 { width: 0.875rem; } .w-3 { width: 0.75rem; } .w-12 { width: 3rem; } .w-1\.5 { width: 0.375rem; }
+    .h-full { height: 100%; } .h-12 { height: 3rem; } .h-9 { height: 2.25rem; } .h-7 { height: 1.75rem; } .h-6 { height: 1.5rem; } .h-5 { height: 1.25rem; } .h-4 { height: 1rem; } .h-3\.5 { height: 0.875rem; } .h-3 { height: 0.75rem; } .h-2\.5 { height: 0.625rem; } .h-2 { height: 0.5rem; } .h-1\.5 { height: 0.375rem; }
+    .max-h-\[82vh\] { max-height: 82vh; } .min-w-0 { min-width: 0; } .min-w-\[180px\] { min-width: 180px; } .min-w-\[200px\] { min-width: 200px; }
+    .p-0 { padding: 0; } .p-1 { padding: 4px; } .p-1\.5 { padding: 6px; } .p-3 { padding: 12px; } .p-3\.5 { padding: 14px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; } .p-8 { padding: 32px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; } .px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; } .px-3 { padding-left: 12px; padding-right: 12px; } .px-3\.5 { padding-left: 14px; padding-right: 14px; } .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; } .py-1\.5 { padding-top: 6px; padding-bottom: 6px; } .py-2 { padding-top: 8px; padding-bottom: 8px; } .py-2\.5 { padding-top: 10px; padding-bottom: 10px; } .py-3 { padding-top: 12px; padding-bottom: 12px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .pt-0\.5 { padding-top: 2px; } .pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pt-2\.5 { padding-top: 10px; } .pt-3 { padding-top: 12px; }
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .inline-block { display: inline-block; } .grid { display: grid; } .hidden { display: none; }
+    .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-2\.5 { gap: 10px; } .gap-3 { gap: 12px; } .gap-x-4 { column-gap: 16px; } .gap-y-2 { row-gap: 8px; }
+    .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; } .space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; } .space-y-4 > * + * { margin-top: 16px; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rounded { border-radius: 4px; } .rounded-sm { border-radius: 3px; } .rounded-md { border-radius: 6px; } .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); } .border-t { border-top: 1px solid var(--card-border); } .border-b { border-bottom: 1px solid var(--card-border); } .border-transparent { border-color: transparent; }
+    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-center { text-align: center; } .text-left { text-align: left; }
+    .text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.5; } .text-\[15px\] { font-size: 15px; } .text-base { font-size: 16px; } .text-lg { font-size: 18px; }
+    .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .leading-relaxed { line-height: 1.625; } .tracking-tight { letter-spacing: -0.015em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; } .select-none { user-select: none; } .outline-none { outline: none; }
+    .opacity-75 { opacity: 0.75; } .disabled\:opacity-40:disabled { opacity: 0.4; } .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+    .fixed { position: fixed; } .relative { position: relative; } .absolute { position: absolute; } .inset-0 { inset: 0; } .top-0\.5 { top: 2px; } .right-0\.5 { right: 2px; } .bottom-4 { bottom: 16px; } .left-1\/2 { left: 50%; } .-translate-x-1\/2 { transform: translateX(-50%); } .z-50 { z-index: 50; }
+    .shadow-md { box-shadow: 0 6px 18px rgba(0,0,0,0.18); } .shadow-lg { box-shadow: 0 12px 32px rgba(0,0,0,0.28); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); } .bg-\[var\(--content\)\] { background-color: var(--content); } .bg-\[var\(--card\)\] { background-color: var(--card); } .bg-\[var\(--primary\)\] { background-color: var(--primary); } .bg-\[var\(--primary-foreground\)\] { background-color: var(--primary-foreground); } .bg-\[var\(--error\)\] { background-color: var(--error); } .bg-\[var\(--foreground\)\] { background-color: var(--foreground); } .bg-\[var\(--accent\)\] { background-color: var(--accent); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--background\)\] { color: var(--background); } .text-\[var\(--link\)\] { color: var(--link); } .text-\[var\(--success\)\] { color: var(--success); } .text-\[var\(--error\)\] { color: var(--error); } .text-white { color: #ffffff; }
+    .border-\[var\(--border\)\] { border-color: var(--border); } .border-\[var\(--card-border\)\] { border-color: var(--card-border); } .border-\[var\(--primary\)\] { border-color: var(--primary); } .border-\[var\(--success\)\] { border-color: var(--success); } .border-\[var\(--error\)\] { border-color: var(--error); }
+    .hover\:bg-\[var\(--accent\)\]:hover { background-color: var(--accent); } .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); } .hover\:text-\[var\(--error\)\]:hover { color: var(--error); } .hover\:border-\[var\(--error\)\]:hover { border-color: var(--error); } .hover\:opacity-95:hover { opacity: 0.95; } .hover\:opacity-85:hover { opacity: 0.85; } .hover\:underline:hover { text-decoration: underline; }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); }
+    .transition { transition: all 140ms ease; } .cursor-pointer { cursor: pointer; } .duration-200 { transition-duration: 200ms; } .transition-all { transition: all 200ms ease; }
+    @media (min-width: 640px) {
+      .sm\:block { display: block; } .sm\:px-5 { padding-left: 20px; padding-right: 20px; } .sm\:py-6 { padding-top: 24px; padding-bottom: 24px; } .sm\:p-4 { padding: 16px; } .sm\:p-5 { padding: 20px; } .sm\:p-3\.5 { padding: 14px; } .sm\:p-8 { padding: 32px; }
+      .sm\:text-lg { font-size: 18px; } .sm\:text-base { font-size: 16px; } .sm\:text-\[15px\] { font-size: 15px; } .sm\:text-sm { font-size: 14px; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    .theme-toggle { padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--content); color: var(--foreground); font-size: 12px; }
+    .theme-toggle:hover { background: var(--accent); }
+  </style>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, select, input, label { touch-action: manipulation; }
+    @media (max-width: 639px) {
+      #browse-search, #chapter-select, #browse-ch { font-size: 16px !important; }
+      #btn-prev, #btn-next, .opt-btn, .tab-btn { min-height: 44px; }
+      #app {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        padding-left: calc(12px + env(safe-area-inset-left, 0px));
+        padding-right: calc(12px + env(safe-area-inset-right, 0px));
+      }
+    }
+    html, body { margin: 0; padding: 0; }
+    button { cursor: pointer; }
+    .opt-btn {
+      transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background-color: var(--accent);
+      border-color: var(--primary);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+    .opt-correct {
+      background-color: color-mix(in srgb, var(--success) 14%, var(--card)) !important;
+      border-color: var(--success) !important;
+    }
+    .opt-wrong {
+      background-color: color-mix(in srgb, var(--error) 13%, var(--card)) !important;
+      border-color: var(--error) !important;
+    }
+    .badge-success {
+      background-color: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+    }
+    .badge-error {
+      background-color: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+    }
+    .badge-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+    }
+    .badge-primary {
+      background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+    }
+    .panel-correct {
+      background-color: color-mix(in srgb, var(--success) 11%, var(--card));
+      border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+    }
+    .panel-wrong {
+      background-color: color-mix(in srgb, var(--error) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--error) 45%, var(--border));
+    }
+    .panel-note {
+      background-color: color-mix(in srgb, var(--warning) 10%, var(--card));
+      border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 180ms ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="app" class="max-w-4xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)] truncate">
+            Ôn tập trắc nghiệm Quản trị học
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <span id="hdr-total">275</span> câu hỏi &middot; 7 chương &middot; Lưu tiến độ tự động
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs tabular-nums">
+          <button id="theme-toggle" class="theme-toggle" title="Đổi giao diện Sáng / Tối">Sáng / Tối</button>
+          <span class="px-2 py-1 rounded-md badge-success font-medium" title="Số câu đã trả lời đúng">
+            Đúng: <span id="stat-correct">0</span>
+          </span>
+          <span class="px-2 py-1 rounded-md badge-error font-medium" title="Số câu đang nằm trong danh sách sai">
+            Sai: <span id="stat-wrong">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-[var(--card-border)] pt-2.5" role="tablist">
+        <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+          Luyện tập
+        </button>
+        <button data-tab="wrong" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <span>Làm lại câu sai</span>
+          <span id="tab-wrong-badge" class="px-1.5 py-0.5 rounded-full text-xs tabular-nums font-semibold badge-error">0</span>
+        </button>
+        <button data-tab="chapters" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+          Chương &amp; Tiến độ
+        </button>
+        <button data-tab="browse" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+          Tra cứu nhanh
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="view-quiz" class="space-y-3 hidden"></main>
+    <main id="view-chapters" class="space-y-3 hidden"></main>
+    <main id="view-browse" class="space-y-3 hidden"></main>
+  </div>
+
+  <!-- Question Navigator Modal -->
+  <div id="grid-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background: rgba(0,0,0,0.45);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden shadow-lg">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-[var(--card-border)]">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Chọn nhanh câu hỏi</h2>
+          <p id="grid-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button id="grid-close" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="px-4 py-2 flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--success);"></span> Đúng</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--error);"></span> Sai</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block border border-[var(--border)] bg-[var(--content)]"></span> Chưa làm</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--warning);"></span> Đánh dấu</span>
+      </div>
+      <div id="grid-body" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--foreground)] text-[var(--background)] shadow-md"></div>
+
+  <script>
+  const RAW_QUIZ = {"chapters":[{"id":1,"code":"Chương 1","name":"Nhập môn quản trị học","title":"Chương 1. Nhập môn quản trị học","count":50},{"id":2,"code":"Chương 2","name":"Môi trường quản trị","title":"Chương 2. Môi trường quản trị","count":25},{"id":3,"code":"Chương 3","name":"Thông tin và ra quyết định quản trị","title":"Chương 3. Thông tin và ra quyết định quản trị","count":40},{"id":4,"code":"Chương 4","name":"Chức năng hoạch định","title":"Chương 4. Chức năng hoạch định","count":40},{"id":5,"code":"Chương 5","name":"Chức năng tổ chức","title":"Chương 5. Chức năng tổ chức","count":40},{"id":6,"code":"Chương 6","name":"Chức năng lãnh đạo","title":"Chương 6. Chức năng lãnh đạo","count":40},{"id":7,"code":"Chương 7","name":"Chức năng kiểm tra","title":"Chương 7. Chức năng kiểm tra","count":40}],"questions":[[1,1,1,"Quản trị được thực hiện trong một tổ chức nhằm mục đích gì?",["Tối đa hóa lợi nhuận","Đạt mục tiêu của tổ chức","Sử dụng có hiệu qủa cao nhất các nguồn lực","Đạt được mục tiêu của tổ chức với hiệu suất cao"],3,""],[2,1,2,"Tổ chức là một thực thể bao gồm?",["Mục đích riêng, thành viên, cơ cấu có tính hệ thống","Mục đích riêng, tôn chỉ, cơ cấu có tính hệ thống","Mục đích riêng, văn hóa tổ chức, cơ cấu hệ thống","Mục đích riêng, nhà quản trị, cơ cấu hệ thống"],0,""],[3,1,3,"Định nghĩa: “Quản trị là quá trình hoạch định, tổ chức, lãnh đạo, kiểm tra các nguồn lực và hoạt động của tổ chức nhằm đạt được mục đích với kết quả và hiệu quả cao trong điều kiện môi trường luôn biến động” là của tác giả:",["James Stonervà Stephen Robbins","MaryParker Follett","Koontz và O' Donnel","Henry Fayol"],0,""],[4,1,4,"Định nghĩa “Quản trị là nghệ thuật đạt được mục đích thông qua người khác” là của tác giả:",["James Stoner và Stephen Robbins","MaryParker Follett","Koontz và O' Donnel","Henry Fayol"],1,""],[5,1,5,"Quản trị học có thể được hiểu là:",["Một khoa học","Một nghệ thuật","Một nghề","Cả 3 phương án trên"],3,""],[6,1,6,"Những khía cạnh nào dưới đây đúng với hoạt động quản trị?",["Là một quá trình","Được định hướng bởi mục tiêu của nhà quản trị","Đối tượng của quản trị là con người","Là quá trình quản trị con người trong tổ chức"],3,""],[7,1,7,"Các chức năng quản trị được thực hiện theo tiến trình nào?",["Organizing, Planning,Leading,Controlling.","Planning, Organizing,Leading,Controlling.","Planning,Leading,Controlling, Organizing","Organizing, Planning, Controlling,Leading"],1,""],[8,1,8,"Ai là người đã nêu ra 7 chức năng quản trị?",["Frederich Taylor","Robert owen","Charles Babbage","Gulic and Urwich"],3,""],[9,1,9,"Hoạt động quản trị chịu sự tác động của yếu tố nào sau đây?",["Kỹ thuật đang biến động không ngừng.","Công nghệ đang biến động không ngừng.","Kinh tế đang biến động không ngừng.","Môi trường đang biến động không ngừng."],3,""],[10,1,10,"Hoạt động quản trị cần thiết vì sao?",["Vì thể hiện người điều hành cấp cao là quan trọng nhất","Vì thể hiện người điều hành cấp thấp luôn có năng lực kém hơn người điều hành cấp cao","Vì mang lại hiệu quả hơn cho công việc","Vì cho thấy sự phân chia cấp bậc rõ ràng."],2,""],[11,1,11,"Hiệu qủa quản trị được hiểu như thế nào?",["Quan hệ giữa mục tiêu và nguồn lực","Quan hệ giữa nguồn lực và kết quả","Đạt được các mục tiêu đã đặt ra","Mức độ lãng phí nguồn lực thấp nhất"],0,""],[12,1,12,"Hiệu suất quản trị được hiểu như thế nào?",["Quan hệ giữa mục tiêu và nguồn lực","Đạt được các mục tiêu đã đặt ra","Hệ thống mục tiêu nhất quán","Mức độ lãng phí nguồn lực thấp nhất"],3,""],[13,1,13,"Các kỹ năng quản trị có thể có được từ đâu?",["Bẩm sinh","Kinh nghiệm thực tế","Đào tạo chính quy","Cả 3 phương án trên"],3,""],[14,1,14,"“Là chiếc cầu nối, truyền thông, liên kết mọi người trong và ngoài tổ chức” thể hiện vai trò nào của nhà quản trị?",["Thông tin","Ra quyết định","Truyền thông","Liên kết"],3,""],[15,1,15,"“Động viên, đôn đốc, thúc đẩy cấp dưới hoàn thành nhiệm vụ” thể hiện vai trò nào của nhà quản trị?",["Tượng trưng","Lãnh đạo","Liên kết","Thông tin"],1,""],[16,1,16,"Nhà quản trị cấp cao cần có kỹ năng kỹ thuật để làm gì?",["Làm thay nhân viên trong những tình huống khó","Kiểm tra, giám sát, thẩm định kết quả công việc của nhân viên","Đào tạo, huấn luyện nhân viên và tạo uy đối với nhân viên","Cả 3 phương án trên"],3,""],[17,1,17,"Nhà quản trị cấp cơ sở được hiểu là gì?",["Những nhà quản trị cấp bậc cuối cùng trong hệ thống cấp bậc của các nhà quản trị trong cùng một tổ chức.","Người gián tiếp tham gia các công việc sản xuất kinh doanh cụ thể như các nhân viên dưới quyền họ.","Nhà quản trị với nhiệm vụ hướng dẫn, đốc thúc, điều khiển công nhân trong công việc thường ngày.","Những nhà quản trị cấp bậc cuối trong hệ thống quản trị có nhiệm vụ hướng dẫn, điều khiển công nhân làm việc"],3,""],[18,1,18,"Phát biểu nào sau đây là đúng trong quản trị?",["Quản trị hướng tổ chức đạt mục tiêu với sự thỏa mãn cao nhất và chi phí thấp nhất","Quản trị hướng tổ chức đạt mục tiêu với lợi ích cao nhất và chi phí thấp nhất","Quản trị hướng tổ chức đạt mục tiêu với kết quả cao nhất và chi phí thấp nhất","Quản trị hướng tổ chức đạt mục tiêu với lợi nhuận cao nhất và chi phí thấp nhất"],2,""],[19,1,19,"Để tăng hiệu quả quản trị, các nhà quản trị cần làm gì?",["Giảm chi phí ở đầu vào và doanh thu ở đầu ra không thay đổi","Chi phí ở đầu vào không thay đổi và tăng doanh thu ở đầu ra","Vừa giảm chi phí ở đầu vào và vừa tăng doanh thu ở đầu ra","Cả 3 phương án trên"],3,""],[20,1,20,"Đối với quản trị viên cấp cơ sở, kỹ năng nào là kỹ năng quan trọng nhất?",["Kỹ năng chuyên môn","Kỹ năng quan hệ","Kỹ năng khái quát hoá","Kỹ năng khái quát hoá và quan hệ"],0,""],[21,1,21,"Nhà quản trị cấp cao cần thiết nhất kỹ năng nào sau đây?",["Nhân sự","Tư duy","Kỹ thuật","Thuyết trình"],1,""],[22,1,23,"Nhà quản trị cấp giữa có thể là ai trong các chức danh sau?",["Trưởng phòng","Phó Giám đốc","Giám đốc","Nhân viên"],0,""],[23,1,24,"Tại sao nói “quản trị là một nghề?”",["Vì quản trị là một nghề được đào tạo một cách hệ thống","Vì nghề quản trị mang tính chuyên nghiệp","Vì thu nhập từ việc thực hiện nghề có khả năng đảm bảo cuộc sống cho người thực hiện nó","Vì quản trị là quá trình làm việc giữa các cá nhân trong tổ chức có quy định chung và tạo ra lợi nhuận"],3,""],[24,1,25,"“Chuyển giao những thông tin cho cấp dưới, báo cáo thông tin cho cấp trên” thể hiện vai trò nào của nhà quản trị?",["Tượng trưng","Lãnh đạo","Liên kết","Truyền thông"],3,""],[25,1,26,"Càng xuống cấp thấp hơn thời gian dành cho chức năng quản trị nào sẽ càng quan trọng?",["Hoạch định","Tổ chức","Lãnh đạo","Kiểm tra"],2,""],[26,1,27,"Càng lên cấp cao hơn, thời gian dành cho chức năng quản trị nào sẽ càng quan trọng?",["Hoạch định","Tổ chức","Lãnh đạo","Kiểm tra"],0,""],[27,1,28,"Nhà quản trị cấp trung phân bổ thời gian nhiều nhất cho việc thực hiện chức năng gì?",["Hoạch định","Lãnh đạo","Tổ chức","Kiểm tra"],1,""],[28,1,29,"Một trong ba kỹ năng chính của nhà quản trị là gì?",["Kỹ năng giao tiếp","Kỹ năng kỹ thuật","Kỹ năng thuyết trình","Kỹ năng làm việc nhóm"],1,""],[29,1,30,"Mức độ quan trọng của kỹ năng nhân sự với các cấp quản trị:",["Không quan trọng","Quan trọng như nhau","Quan trọng hơn với quản trị cấp cao","Quan trọng hơn với quản trị cấp thấp"],1,""],[30,1,31,"Ai là người đã đưa ra 3 nhóm vai trò của nhà quản trị?",["James Watts","Henry Mentzberg","Eli Whitney và Simoen","Charles Babbag"],1,""],[31,1,32,"Phát biểu nào sau đây là đúng?",["Sự khác nhau giữa các nhà quản trị chỉ khác nhau về thể loại chứ không phải về trình độ","Nhà quản trị nào cũng thực hiện các chức năng hoạch định, tổ chức, lãnh đạo và kiểm tra.","Ở những cấp bậc khác nhau, thời gian thực hiện chức năng quản trị như nhau","Ở những cấp bậc khác nhau, kỹ năng của các nhà quản trị như nhau."],1,""],[32,1,33,"Nghiên cứu của Henry Minzberg 3 nhóm vai trò của nhà quản trị là gì?",["Nhóm vai trò lãnh đạo, vai trò thông tin, vai trò ra quyết định","Nhóm vai trò tương tác nhân sự, vai trò xử lý các xung đột, vai trò ra quyết định","Nhóm vai trò tương quan nhân sự, vai trò thông tin, vai trò ra quyết định","Nhóm vai trò liên lạc, vai trò phân bố tài nguyên, vai trò thương thuyết"],2,""],[33,1,34,"Khả năng dẫn dắt, lãnh đạo động viên, giải quyết xung đột và làm việc với người khác là kỹ năng nào của nhà quản trị:",["Giao tiếp","Nhân sự","Khái quát hoá","Chuyên môn"],1,""],[34,1,35,"5 chức năng của nhà quản trị Henry Fayol là gì?",["Hoạch định, chỉ huy, tổ chức, lãnh đạo, kiểm tra","Kế hoạch, tổ chức, nhân sự, lãnh đạo, kiểm tra","Hoạch định, tổ chức, chỉ huy, phối hợp, kiểm tra","Hoạch định, tổ chức, nhân sự, thực hiện, kiểm tra"],2,""],[35,1,36,"Năm 1923, theo Lyther Guilick và Lyndal Urwwich chia thành 7 chức năng của quản trị, đó là những chức năng nào?",["Hoạch định, tổ chức, nhân sự, thực hiện, phối hợp, kiểm tra, tài chính.","Hoạch định, tổ chức, nhân sự, chỉ huy, phối hợp, kiểm tra, tài chính.","Hoạch định, tổ chức, chỉ huy, phối hợp, kiểm tra, tài chính, nhân sự","Kế hoạch, tổ chức, nhân sự, lãnh đạo, kiểm tra, chỉ huy, phối hợp"],1,""],[36,1,37,"Đến thập niên 60 của thể kỷ XX, 5 chức năng của quản trị theo Harald Koontz và Cyril O’donnell nêu lên là gì?",["Hoạch định, tổ chức, lãnh đạo, kiểm tra, phối hợp","Hoạch định, nhân sự, tổ chức, lãnh đạo, kiểm tra","Kế hoạch, tổ chức, tài chính, lãnh đạo, kiểm tra","Kế hoạch, tổ chức, nhân sự, lãnh đạo, kiểm tra"],3,""],[37,1,38,"Mối quan hệ giữa các cấp bậc quản trị và các kỹ năng của nhà quản trị là:",["Ở bậc quản trị càng cao kỹ năng kỹ thuật càng có tầm quan trọng","Ở bậc quản trị càng cao kỹ năng nhân sự càng có tầm quan trọng","Kỹ năng nhân sự có tầm quan trọng như nhau đối với các cấp bậc quản trị","Kỹ năng con người có tầm quan trọng như nhau"],2,""],[38,1,39,"Theo tác giả James Stoner và Stephen P.Robbins, hoạt động quản trị được thực hiện thông qua 4 chức năng nào sau đây?",["Hoạch định, tổ chức, lãnh đạo, kiểm tra","Hoạch định, nhân sự, chỉ huy, phối hợp","Hoạch định, tổ chức, phối hợp, báo cáo","Kế hoạch, chỉ đạo, tổ chức, kiểm tra"],0,""],[39,1,40,"Cấp quản trị dễ chuyển đổi công việc:",["Quản trị cấp cao","Quản trị cấp giữa","Quản trị cơ sở","Quản trị tác nghiệp"],0,""],[40,1,41,"Nhà quản trị cấp thấp đòi hỏi kỹ năng nào nhiều nhất?",["Nhân sự","Chuyên môn","Tư duy","Giao tiếp"],1,""],[41,1,42,"Trong 3 kỹ năng chính có ảnh hưởng đến sự phát triển nghề nghiệp của nhà quản trị, kỹ năng khó tiếp thu nhất là kỹ năng nào sau đây?",["Kỹ năng kỹ thuật","Kỹ năng nhân sự","Kỹ năng tư duy","Kỹ năng mềm"],2,""],[42,1,43,"Theo tác giả James Stoner và Stephen P.Robbins thì tỷ lệ thời gian dành cho chức năng kiểm tra cấp cao chiếm bao nhiêu phần trăm?",["13%","14%","22%","15%"],1,""],[43,1,44,"Kỹ năng kỹ thuật hay còn gọi là kỹ năng chuyên môn được hiểu là gì?",["Là khả năng cần thiết để thực hiện một công việc cụ thể, trình độ chuyên môn nghiệp vụ của nhà quản trị.","Là khả năng, năng lực tư duy và hoạch định của nhà quản trị","Là cách thức làm việc, lãnh đạo và động viên của nhà quản trị","Là khả năng cần thiết khi thực hiện việc hoạch định chiến lược của nhà quản trị"],0,""],[44,1,45,"Kỹ năng nhận thức trong quản trị được hiểu là gì?",["Là khả năng cần thiết để thực hiện một công việc cụ thể, trình độ chuyên môn nghiệp vụ của nhà quản trị.","Là khả năng, năng lực tư duy và hoạch định của nhà quản trị trong tổ chức","Là cách thức làm việc, lãnh đạo và động viên của nhà quản trị nhằm tạo động cơ cho nhân viên cấp dưới làm việc","Là cách thức làm việc và khả năng giao tiếp của nhà quản trị với các cấp quản trị trong tổ chức"],1,""],[45,1,46,"Kỹ năng nhân sự trong quản trị được hiểu là gì?",["Khả năng cần thiết để thực hiện một công việc cụ thể, trình độ chuyên môn nghiệp vụ của nhà quản trị.","Khả năng, năng lực tư duy và hoạch định của nhà quản trị","Cách thức làm việc, lãnh đạo và động viên của nhà quản trị","Khả năng cần thiết khi thực hiện quy trình đưa ra quyết định của nhà quản trị"],2,""],[46,1,47,"Quan điểm nào sau đây thể hiện được bản chất của hoạt động quản trị?",["Quản trị cần thiết đối với bệnh viện","Quản trị cần thiết đối với trường đại học","Quản trị cần thiết đối với các tổ chức","Quản trị cần thiết đối với doanh nghiệp"],2,""],[47,1,48,"Nhận định “giám đốc một nhà máy cơ khí phải giỏi về cơ khí hơn các kỹ sư trong nhà máy đó”. Đây là nhận định thuộc nhóm nào sau đây?",["Kỹ năng quản trị","Vai trò quản trị","Chức năng quản trị","Hoạt động quản trị"],0,""],[48,1,49,"Hoạt động quản trị là hoạt động nào sau đây?",["Mai An Tiêm trồng dưa hấu trên cánh đồng của mình","Sống một mình như Rô-bin-sơn trên hoang đảo","Hai người khiêng một khúc gỗ","Dàn nhạc biểu diễn trên sân khấu"],3,""],[49,1,50,"“Thay mặt cho tổ chức thương thuyết trong quá trình hoạt động, trong các quan hệ với những đơn vị khác, với xã hội” thể hiện nhà quản trị đang thực hiện vai trò nào?",["Doanh nhân","Đàm phán","Thông tin","Phân bổ nguồn lực"],1,""],[50,1,51,"Mối quan hệ giữa khoa học và nghệ thuật quản trị được diễn đạt rõ nhất trong câu:",["Khoa học là nền tảng đề hình thành nghệ thuật","Trực giác là quan trọng để thành công trong quản trị","Cần vận dụng đúng các nguyên tắc khoa học vào quản trị","Có mối quan hệ biện chứng giữa khoa học và nghệ thuật quản trị"],3,""],[51,2,1,"Theo tác giả JamesStoner và StephenRobbins thì môi trường quản trị là gì?",["Là toàn bộ những lực lượng và thể chế tác động và ảnh hưởng đến hoạt động và kết quả hoạt động của doanh nghiệp.","Là toàn bộ các yếu tố bên trong và bên ngoài doanh nghiệp ảnh hưởng đến hoạt động của doanh nghiệp","Là toàn bộ những lực lượng và thể chế tác động tích cực hoặc tiêu cực đến kết quả hoạt động của doanh nghiệp.","Là toàn bộ những yếu tố tác động trực tiếp hoặc gián tiếp đến doanh nghiệp"],0,""],[52,2,2,"Phân tích môi trường hoạt động của tổ chức nhằm mục đích gì?",["Thiết lập cơ cấu tổ chức phù hợp với doanh nghiệp","Xác định vị thế của đối thủ cạnh tranh","Phục vụ cho việc tuyển dụng","Có thông tin cho việc ra quyết định"],3,""],[53,2,3,"Môi trường ảnh hưởng đến hoạt động của 1 doanh nghiệp bao gồm yếu tố nào sau đây?",["Môi trường bên trong và môi trường bên ngoài","Môi trường vĩ mô, vi mô và nội bộ","Môi trường tổng quát, ngành và nội bộ","Môi trường toàn cầu, tổng quát, ngành và nội bộ"],3,""],[54,2,4,"Nhà quản trị cần phân tích môi trường nội bộ để làm gì?",["Để có thông tin","Để đào tạo nhân viên","Để phát triển thị trường","Tìm ra các điểm mạnh, điểm yếu của doanh nghiệp"],3,""],[55,2,5,"Môi trường vĩ mô có tác động đến doanh nghiệp như thế nào?",["Tạo các cơ hội cho doanh nghiệp","Tác động đến quyết định của nhà quản trị","Mở rộng phạm vi hoạt động của doanh nghiệp","Tạo ra các đe dọa đối với doanh nghiệp"],1,""],[56,2,6,"Xu hướng của tỉ giá là yếu tố thuộc nhóm môi trường nào sau đây?",["Chính phủ và chính trị","Kinh tế","Của môi trường tổng quát","Của môi trường ngành"],1,""],[57,2,7,"Các biến động trên thị trường chứng khoán là yếu tố ảnh hưởng đến doanh nghiệp thuộc yếu tố nào sau đây?",["Môi trường ngành","Môi trường đặc thù","Yếu tố kinh tế","Môi trường tổng quát"],2,""],[58,2,8,"Tác động của sở thích theo nhóm tuổi đối với sản phẩm của doanh nghiệp là yếu tố thuộc về:",["Kinh tế","Dân số","Chính trị - xã hội","Văn hóa"],1,""],[59,2,9,"Yếu tố lạm phát của nền kinh tế là tác động của môi trường nào sau đây?",["Vĩ mô","Ngành","Bên ngoài","Nội bộ"],0,""],[60,2,10,"Lạm phát ảnh hưởng tới vấn đề nào sau đây?",["Văn hóa doanh nghiệp","Hành vi người tiêu dùng","Lối sống của người dân","Quy trình ra quyết định"],1,""],[61,2,11,"Một trong các đặc điểm của văn hóa tổ chức mạnh là gì?",["Văn hóa được nhiều người ngoài doanh nghiệp biết đến","Có những giá trị cơ bản được chia sẻ rộng rãi trong tổ chức","Có thể dễ dàng thay đổi các giá trị cơ bản","Lãnh đạo mạnh mẽ và quyết đoán"],1,""],[62,2,12,"Việc điều chỉnh trần lãi suất huy động tiết kiệm thuộc yếu tố nào sau đây?",["Tài chính","Kinh tế","Môi trường ngành","Nhà cung cấp"],0,""],[63,2,13,"Chính sách phúc lợi xã hội là yếu tố thuộc nhóm môi trường nào sau đây?",["Môi trường tổng quát","Xã hội","Yếu tố chính sách và pháp luật","Yếu tố dân số"],2,""],[64,2,14,"Phân tích đối thủ cạnh tranh là phân tích yếu tố thuộc nhóm môi trường gì?",["Tổng quát","Ngành","Bên ngoài","Nội bộ"],1,""],[65,2,15,"Sự điều tiết vĩ mô nền kinh tế thông qua các chính sách kinh tế, tài chính thuộc nhóm môi trường nào sau đây?",["Môi trường tổng quát","Môi trường ngành","Yếu tố kinh tế","Yếu tố chính trị và pháp luật"],2,""],[66,2,16,"“Mức tăng trưởng của nền kinh tế giảm sút” ảnh hưởng đến doanh nghiệp là nhóm yếu tố môi trường nào?",["Chính trị","Kinh tế","Xã hội","Của môi trường tổng quát"],1,""],[67,2,17,"Người dân ngày càng quan tâm hơn đến chất lượng cuộc sống là sự tác động từ yếu tố nào sau đây?",["Kinh tế","Chính trị-pháp luật","Xã hội","Dân số"],2,""],[68,2,18,"Lãi suất huy động tiết kiệm của ngân hàng là tác động đến doanh nghiệp từ yếu tố nào sau đây?",["Chính trị và pháp luật","Kinh tế","Nhà cung cấp","Công nghệ"],1,""],[69,2,19,"Chính sách hỗ trợ lãi suất tín dụng cho doanh nghiệp vừa và nhỏ là tác động từ yếu tố nào sau đây?",["Chính trị và pháp luật","Kinh tế","Nhà cung cấp","Tài chính"],3,""],[70,2,20,"Môi trường văn hóa, xã hội có tác động như thế nào đến hoạt động quản trị doanh nghiệp?",["Làm thay đổi nhu cầu tiêu dùng của khách hàng","Làm thay đổi thói quen tiêu dùng của khách hàng","Tác động đến qui mô sản xuất của doanh nghiệp.","Tác động và chi phối hành vi tiêu dùng, ứng xử của con người"],3,""],[71,2,21,"Sự phát triển của khoa học và công nghệ nhanh đem lại cho doanh nghiệp những lợi ích gì?",["Nâng cao chất lượng sản phẩm","Nâng cao năng suất lao động","Phân phối lưu thông hàng hóa","Quảng cáo, xúc tiến sản phẩm"],1,""],[72,2,22,"Yếu tố gia đình ảnh hưởng trực tiếp đến nhân tố nào sau đây?",["năng suất, chất lượng hiệu quả làm việc của mọi người.","xu thế tiêu dùng và tâm lý của người dân","các hoạt động xuất nhập khẩu","giá thành và nguồn nhân lực của doanh nghiệp"],0,""],[73,2,23,"Yếu tố tác động đến chất lượng sản phẩm, chi phí của các doanh nghiệp thuộc nhóm môi trường nào sau đây?",["Công nghệ","Kinh tế","Chính trị - pháp luật","Sự toàn cầu hoá kinh tế"],0,""],[74,2,24,"Thu nhập và sức mua thuộc nhóm yếu tố môi trường nào?",["Kinh tế","Chính trị - pháp luật","Văn hoá - xã hội","Sự toàn cầu hoá kinh tế"],0,""],[75,2,25,"Sản phẩm của doanh nghiệp bị lỗi thời hoặc giá bán trở nên đắt hơn so với sản phẩm của đối thủ cạnh tranh là bị tác động bởi yếu tố môi trường nào sau đây?",["Văn hoá - xã hội","Công nghệ","Kinh tế","Sự toàn cầu hoá kinh tế"],1,""],[76,3,1,"Theo tác giả Henry Fayol thông tin là:",["Quá trình phản ánh và tiếp nhận phản ánh, biến phản ánh thành hiểu biết, thành tri thức","Thông tin là một phạm trù phản ánh nội dung và hình thức vận động của các sự vật hiện tượng","Thông tin là nội dung của thế giới bên ngoài được thể hiện trong nhận thức của con người","Thông tin là quá trình phản ánh, tiếp nhận nội dung thế giới bên ngoài thành tri thức và được thể hiện trong nhận thức con người"],3,""],[77,3,2,"Một trong những vai trò của thông tin trong tổ chức là gì?",["Thông tin được xem là “ngôn ngữ” của quản trị","Thông tin có vật mang tin và có lượng tin nhất định","Thông tin trực tiếp tác động đến việc thực hiện các chức năng quản trị","Thông tin luôn gắn liền với quá trình quản trị và tác động đến chức năng quản trị"],3,""],[78,3,3,"Phân theo chức năng thì thông tin gồm loại nào sau đây?",["Thông tin chỉ đạo","Thông tin nội bộ","Thông tin kinh tế","Thông tin bên ngoài"],0,""],[79,3,4,"Hiệu quả của thông tin phụ thuộc vào yếu tố nào sau đây?",["Tiến bộ khoa học kỹ thuật công nghệ","Nội dung của thông tin","Năng lực của người tiếp nhận thông tin","Phương thức thu thập và truyền đạt thông tin"],3,""],[80,3,5,"Thông tin có chất lượng là thông tin có đặc điểm nào sau đây?",["Cần nhiều thời gian để chọn lọc thông tin","Có nhiều kênh để nhà quản trị lựa chọn thông tin","Giúp nhà quản trị nhận thức đúng xu hướng phát triển","Nội dung thông tin không mang tính mới"],2,""],[81,3,6,"Theo giáo trình Quản trị học của TS.Phan Thị Minh Châu thì quyết định quản trị là gì ?",["Là sự lựa chọn những phương án của nhà quản trị","Là sự lựa chọn những phương án tốt nhất cho vấn đề đã xác định","Là quá trình chọn lọc thông tin và ra quyết định trong thời gian dài","Là trung tâm của mọi hoạt động về quản trị, góp phần vào sự thành công hay thất bại của tổ chức"],1,""],[82,3,7,"Yêu cầu cơ bản đối với các mục tiêu của ra quyết định trong quản trị là gì ?",["Mục tiêu mang tính tương đối","Mục tiêu mang tính rõ ràng","Mục tiêu mang tính nghệ thuật","Mục tiêu có thể thực hiện được"],1,""],[83,3,8,"Việc ra quyết định được hiểu là gì?",["Hoạt động nhờ vào trực giác của người ra quyết định","Hoạt động mang tính khoa học và nghệ thuật","Hoạt động nhờ vào kinh nghiệm của người ra quyết định","Hoạt động nhờ vào tình huống trong quản trị"],1,""],[84,3,9,"Theo giáo trình Quản trị học của TS Phan Thị Minh Châu thì nhận định nào sai trong những nhận định sau?",["Ra quyết định phụ thuộc hoàn toàn vào ý muốn chủ quan của nhà quản trị","Ra quyết định mang tính khoa học và nghệ thuật","Việc ra quyết định rất cần dựa vào kinh nghiệm","Cần nắm vững lý thuyết ra quyết định"],0,""],[85,3,10,"Nếu phân loại các quyết định quản trị theo các khía cạnh khác nhau trong hoạt động của tổ chức, sẽ không bao gồm loại quyết định nào sau đây?",["Quyết định kinh tế - kỹ thuật.","Quyết định chuyên đề.","Quyết định xã hội.","Quyết định tổ chức."],1,""],[86,3,11,"Những yêu cầu đối với quyết định quản trị sẽ không nhất thiết phải có yếu tố nào sau đây?",["Có căn cứ khoa học, thống nhất, tuân theo các quy định, thể chế chung.","Đúng thẩm quyền và có định hướng.","Cụ thể về mặt thời gian và thỏa mãn các yêu cầu kịp thời.","Độ chính xác tuyệt đối trước khi thực hiện."],3,""],[87,3,12,"Quản trị viên cấp trung thường tập trung vào việc ra các loại quyết định gì?",["Chiến lược","Tác nghiệp","Chiến thuật","Tác chiến"],2,""],[88,3,13,"Quyết định xem chiến lược nào là tốt cho doanh nghiệp là quyết định thuộc chức năng nào?",["Hoạch định","Tổ chức","Lãnh đạo","Kiểm tra"],0,""],[89,3,14,"Theo cách phản ứng của người ra quyết định có loại quyết định nào sau đây?",["Quyết định trực giác và quyết định lý giải","Quyết định mang tính chiến lược và quyết định tác nghiệp","Quyết định của tổ chức Nhà nước và quyết định của các tổ chức xã hội","Quyết định chiến thuật"],0,""],[90,3,15,"Nguyên tắc cơ bản khi ban hành quyết định là gì?",["Nguyên tắc về định nghĩa","Nguyên tắc xác minh đầy đủ","Nguyên tắc về sự đồng nhất","Tất cả các phương án trên"],3,""],[91,3,16,"Tiến trình ra quyết định gồm mấy bước?",["4 bước","5 bước","6 bước","7 bước"],2,""],[92,3,17,"Theo giáo trình Quản trị học của TS Phan Thị Minh Châu ra quyết định quản trị để làm gì?",["Chọn phương án tốt nhất và ra quyết định","Thảo luận với những người khác và ra quyết định","Giải quyết 1 vấn đề","Tìm phương án để giải quyết vấn đề"],0,""],[93,3,18,"Bốn chức năng cơ bản của quyết định bao gồm:",["Định hướng, bảo đảm, pháp lệnh, phối hợp","Định hướng, cụ thể, pháp lệnh, phối hợp","Định lượng, bảo đảm, pháp lý, phối hợp","Định lượng, khả thi, pháp lý, hợp tác"],0,""],[94,3,19,"Theo giáo trình Quản trị học của TS Phan Thị Minh Châu thì bước đầu tiên trong quy trình ra quyết định là gì?",["Xây dựng các tiêu chuẩn đánh giá","Tìm kiếm các phương án","Xác định vấn đề cần ra quyết định","Xác định mục tiêu"],2,""],[95,3,20,"Đối với tổ chức kinh doanh, mục tiêu cơ bản là lợi nhuận thì tiêu chuẩn chủ yếu để lựa chọn phương án quyết định là:",["Tối đa hóa lợi nhuận","Thỏa mãn tối đa nhu cầu khách hàng","Tối đa hóa về số lượng và chất lượng theo nhu cầu xã hội.","Giảm thiểu tối đa ô nhiễm môi trường"],0,""],[96,3,21,"Tính nghệ thuật của quản trị thể hiện rõ nét nhất trong quá trình ra quyết định ở bước nào?",["Xây dựng các tiêu chuẩn","Tìm kiếm thông tin","So sánh các phương án","Chọn phương án tối ưu và phương án dự phòng."],3,""],[97,3,22,"Theo giáo trình Quản trị học của TS Phan Thị Minh Châu tính khoa học của quản trị thể hiện rõ nét nhất trong quá trình ra quyết định ở bước nào?",["Xác định vấn đề","Xác định phương án","Xác định vấn đề cần ra quyết định","Ra quyết định"],2,""],[98,3,23,"Phẩm chất đạo đức, chính trị, tính khí, tính cách của người ra quyết định ảnh hưởng như thế nào tới quyết định của họ?",["Không ảnh hưởng","Ít ảnh hưởng","Ảnh hưởng nhiều","Ảnh hưởng vừa phải"],2,""],[99,3,24,"“Đòi hỏi luôn xem tổ chức là một hệ thống tổ chức kinh tế xã hội, phải có sự phối hợp chặt chẽ trong hệ thống cấu thành các bộ phận có liên quan đến quyết định quản trị” là nguyên tắc gì của quyết định quản trị?",["Khoa học","Thống nhất","Dân chủ","Hình thức"],1,""],[100,3,25,"Môi trường ổn định là môi trường như thế nào?",["Ổn định và có thể tiên đoán được ít yếu tố","Năng động và không thể tiên đoán được","Môi trường có thể tiên đoán được nhiều yếu tố","Năng động và không thể tiên đoán được"],2,""],[101,3,26,"Quy trình đổi mới công nghệ gồm 3 bước: 1. Là phát triển một mẫu sản phẩm đầu tiên, được gọi là công nghệ sản phẩm 2. Là khi một ý tưởng mới xuất hiện trong tư duy của một người nào đó, được gọi là bước nhận thức 3. Là phát triển một qui trình sản xuất để tạo ra một phức hợp giữa giá bán, số lượng, chất lượng, lợi nhuận tiềm tàng, được gọi là công nghệ sản xuất Hãy sắp xếp theo trật tự đúng các bước:",["1, 3, 2","3, 2, 1","2, 1, 3","3, 1, 2"],2,""],[102,3,27,"Câu nào sau đây là sai?",["Tiến trình đổi mới công nghệ là quá trình phát triển có tính hệ thống","Tiến trình đổi mới công nghệ là quá trình phát triển có áp dụng vào thực tế một ý tưởng mới","Tất cả các ý tưởng đều có thể biến thành công nghệ","Tiến trình đổi mới công nghệ là khoảng thời gian cần thiết để biến một ý tưởng mới thành sản phẩm hay dịch vụ có thể tiêu thụ trên thị trường"],2,""],[103,3,28,"Phát biểu nào sau đây là sai khi nói về sự thay đổi của các yếu tố kỹ thuật công nghệ?",["Chu kỳ đổi mới công nghệ ngày càng dài hơn","Vòng đời sản phẩm ngày càng ngắn hơn","Có nhiều cuộc cách mạng công nghệ mới về máy vi tính, robot và tự động hóa.","Công nghệ mới có nhưng ảnh hưởng đối với doanh nghiệp"],0,""],[104,3,29,"Theo cách phản ứng của người ra quyết định có loại quyết định nào sau đây?",["Quyết định trực giác và quyết định lý giải","Quyết định mang tính chiến lược và quyết định tác nghiệp","Quyết định của tổ chức Nhà nước và quyết định của các tổ chức xã hội","Quyết định chiến thuật"],0,""],[105,3,30,"Bước thứ 4 của quá trình ra quyết định là gì?",["Xây dựng các tiêu chuẩn đánh giá","Tìm kiếm các phương án","Đánh giá các phương án","Nhận diện vấn đề"],2,""],[106,3,31,"Bước thứ 5 của quá trình ra quyết định là gì?",["Xây dựng các tiêu chuẩn đánh giá","Tìm kiếm các phương án","Đánh giá các phương án","Lựa chọn phương án tối ưu"],3,""],[107,3,32,"Hiệu quả của quyết định phụ thuộc vào yếu tố nào sau đây?",["Nắm vững các buớc của quá trình ra quyết định","Vận dụng thành thạo các bước của quá trình ra quyết định","Bảo đảm đầy đủ các điều kiện thực hiện quyết định","Tất cả các phương án trên"],3,""],[108,3,33,"Trong quá trình ra quyết định nhà quản trị nên làm gì?",["Chọn mô hình ra quyết định đã thành công truớc đó","Xem xét nhiều yếu tố để lựa chọn mô hình ra quyết định phù hợp","Sử dụng mô hình tham vấn để ra quyết định","Sử dụng mô hình “ra quyết định tập thể”"],1,""],[109,3,34,"Ý nghĩa của việc ra quyết định nhóm là gì?",["Luôn luôn mang lại hiệu quả cao","Ít khi mang lại hiệu quả cao","Mang lại hiệu quả cao nhất trong những điều kiện phù hợp nhất định","Tiết kiệm thời gian"],2,""],[110,3,35,"Để giải quyết được vấn đề, nhà quản trị cần:",["Chú trọng đến khâu ra quyết định","Chú trọng đến khâu thực hiện quyết định","Chú trọng đến việc ra quyết định và thực hiện quyết định đó","Chú trọng đến khâu ra quyết định nhiều hơn"],2,""],[111,3,36,"Kỹ thuật nào nên áp dụng khi thảo luận để nhận dạng vấn đề?",["Phương pháp động não (brain stoming)","Phuơng pháp phân tích SWOT","Phương pháp bảng mô tả vấn đề","Phương pháp điều tra"],0,""],[112,3,37,"Phát biểu nào sau đây là sai?",["Quá trình hoạch định được thực hiện bắt đầu từ trên xuống hoặc từ dưới lên","Hoạch định chiến lược thường bao quát một lĩnh vực rộng lớn hơn và có ít những chi tiết xác định hơn với những mục tiêu được nêu rõ","Một tổ chức chỉ tồn tại và phát triển khi thích nghi với sự thay đổi","Có tính hiện thực, đã phấn đấu thì phải đạt được là yêu cầu của hoạch định"],2,""],[113,3,38,"Ra quyết định theo phong cách độc đoán sẽ",["Không có lợi trong mọi trường hợp","Không được cấp dưới ủng hộ khi thực thi quyết định","Gặp sai lầm trong giải quyết vấn đề","Không phát huy đc tính sang tạo của nhân viên trong quá trình ra quyết định"],3,""],[114,3,39,"Mục tiêu được sử dụng để thuyết minh và tuyên truyền cho tổ chức được gọi là gì?",["Mục tiêu lợi nhuận dài hạn","Mục tiêu tuyên bố","Cơ sở quan trọng của chiến lược cạnh tranh","Mục tiêu tăng trưởng nhanh"],1,""],[115,3,40,"Tháng trước, nhân viên trong bộ phận bạn quản lý làm việc rất tốt, vượt kế hoạch được giao. Bạn ra quyết định sẽ mời họ dự tiệc chiêu đãi nhân viên. Ngân sách của bạn có hạn, bạn sẽ quyết định chọn nhà hàng để chiêu đãi nhân viên như thế nào cho hợp lý?",["Tham khảo ý kiến mọi người","Chỉ định một nhà hàng nào đó","Ủy quyền cho nhân viên tự chọn","Thuyết phục nhân viên theo lựa chọn của mình."],0,""],[116,4,1,"Chức năng hoạch định trong quản trị là:",["Xây dựng kế hoạch dài hạn","Xây dựng kế hoạch hoạt động của toàn công ty","Xây dựng kế hoạch hàng năm","Xác định mục tiêu và các biện pháp thực hiện mục tiêu trong khoảng thời gian nhất định"],3,""],[117,4,2,"Hoạch định tốt giúp nhà quản trị có thể:",["tăng cường mối liên hệ giữa tổ chức với các cơ quan hữu quan","kiểm soát ngay trong quá trình hoạch định","loại bỏ hoàn toàn những bất ổn của môi trường","hạn chế được những trùng lặp, lãng phí"],3,""],[118,4,3,"Xây dựng mục tiêu theo kiểu truyền thống là những mục tiêu được xác định",["Áp đặt từ cấp cao","Từ khách hàng","Theo nhu cầu thị trường","Từ cấp dưới"],0,""],[119,4,4,"Đâu là loại hoạch định được phân loại theo tiêu chí thời gian?",["Hoạch định ngắn hạn","Hoạch định từng phần","Hoạch định tác nghiệp","Hoạch định chiến lược"],0,""],[120,4,5,"Sự khác biệt cơ bản giữa hoạch định chiến lược và hoạch định tác nghiệp là:",["Độ dài thời gian","Nội dung và thời gian thực hiện","Cấp quản trị tham gia vào hoạch định","Phạm vi thực hiện"],1,""],[121,4,6,"Hoạch định chiến lược, hoạch định tác nghiệp là loại hoạch định được phân loại theo tiêu chí:",["Thời gian","Mức độ","Phạm vi","Lĩnh vực kinh doanh"],1,""],[122,4,7,"Xây dựng mục tiêu theo kiểu MBO là những mục tiêu được đặt ra theo cách:",["Từ cấp cao","Từ cấp dưới","Cấp trên định hướng và cùng cấp dưới đề ra mục tiêu","Mục tiêu trở thành cam kết"],2,""],[123,4,8,"Sau khi phân tích và lựa chọn các chiến lược thích hợp, doanh nghiệp cần phải:",["Xây dựng các kế hoạch tác nghiệp.","Triển khai chiến lược.","Kiểm tra và đánh giá kết quả.","Lặp lại tiến trình hoạch định."],1,""],[124,4,9,"Sau khi kiểm tra và đánh giá kết quả, doanh nghiệp cần:",["Lặp lại tiến trình hoạch định.","Xây dựng các kế hoạch tác nghiệp.","Triển khai chiến lược.","Xây dựng các kế hoạch chiến lược để lựa chọn."],0,""],[125,4,10,"Hoạch định chiến lược do ai đảm nhận:",["Quản trị viên cấp cao","Quản trị viên cấp thấp","Quản trị viên cấp trung","Quản trị viên cấp cơ sở"],0,""],[126,4,11,"Hoạch định tác nghiệp do ai đảm nhận?",["Quản trị viên cấp cao","Quản trị viên cấp trung","Quản trị viên cấp thấp","Quản trị viên cấp cơ sở"],1,""],[127,4,12,"Yêu cầu của hoạch định:",["Có tính liên tục kế thừa","Phải rõ ràng bằng các chỉ tiêu định lượng là chủ yếu","Xác định rõ thời gian thực hiện","Cả 3 phương án trên"],3,""],[128,4,13,"Chức năng hoạch định không bao gồm hoạt động dưới đây?",["Đánh giá môi trường bên trong và bên ngoài","Đảm bảo các hoạt động tuân thủ các kế hoạch","Phát triến chiến lược và xây dựng hệ thống kế hoạch","Xác định mức độ ưu tiên đối với các mục tiêu"],1,""],[129,4,14,"Việc đánh giá những điểm mạnh và điểm yếu của doanh nghiệp cho phép các nhà quản trị:",["Tìm được phương pháp kinh doanh phù hợp.","Nhận diện những khả năng chủ yếu của tổ chức.","Tạo ra những cơ hội nâng cao khả năng cho tổ chức","Tiếp cận gần hơn với những khách hàng tiềm năng."],1,""],[130,4,15,"Yếu tố nào được coi là nền tảng của hoạch định?",["Kế hoạch","Ngân quỹ","Mục tiêu","Thời gian"],2,""],[131,4,16,"Khi thực hiện quản trị bằng mục tiêu MBO, nhà quản trị",["Cần kiểm tra tiến triển công việc theo định kì","Không cần kiểm tra","Chỉ kiểm tra khi cần thiết","Cần kiểm tra định kì và kiểm tra đột xuất tiến triển công việc"],3,""],[132,4,17,"Phát biểu nào sau đây là đúng ?",["Hoạch định nhằm xác định mục tiêu cần đạt được và đề ra quan điểm hành động để đạt mục tiêu trong từng khoảng thời gian nhất định.","Hoạch định nhằm xác định mục tiêu cần đạt được và đề ra giải pháp hành động để đạt mục tiêu trong từng khoảng thời gian nhất định","Hoạch định nhằm xác định mục tiêu cần đạt được và đề ra giới hạn hành động để đạt mục tiêu trong từng khoảng thời gian nhất định","Hoạch định nhằm xác định mục tiêu cần đạt được và đề ra ngân sáchhành động để đạt mục tiêu trong từng khoảng thời gian nhất định."],1,""],[133,4,18,"Kế hoạch đơn dụng là gì?",["Những cách thức hành động không lặp lại trong tương lai","Những cách thức hành động ít phát sinh trong tương lai","Những cách thức hành động xuất hiện trong tương lai","Những cách thức hành động ít xảy ra trong tương lai"],0,""],[134,4,19,"Kế hoạch đa dụng là gì?",["Những cách thức hành động đã được tiêu chuẩn hóa để giải quyết những tình huống ít xảy ra và có thể lường trước","Những cách thức hành động đã được tiêu chuẩn hóa để giải quyết những tình huống thường xảy ra và có thể lường trước","Những cách thức hành động đã được tiêu chuẩn hóa để giải quyết những tình huống phát sinh và có thể lường trước","Những cách thức hành động đã được tiêu chuẩn hóa để giải quyết những tình huốngxuất hiệnvà có thể lường trước."],1,""],[135,4,20,"Trong tiến trình hoạch định chiến lược, 3 quá trình phải được tiến hành một cách đồng thời là:",["Xây dựng các chiến lược để lựa chọn, triển khai các kế hoạch chiến lược, kiểm tra và đánh giá kết quả.","Xây dựng các chiến lược để lựa chọn, triển khai các kế hoạch chiến lược, triển khai các kế hoạch tác nghiệp.","Xác định sứ mệnh và các mục tiêu của tổ chức, đánh giá những điểm mạnh và điểm yếu của tổ chức.","Xác định sứ mệnh và các mục tiêu của tổ chức, hoạch định kế hoạch phù hợp, hoạch định ngân quỹ"],2,""],[136,4,21,"Việc đánh giá những điểm mạnh và điểm yếu cho phép các nhà quản trị:",["Tìm được phương pháp kinh doanh phù hợp.","Nhận diện những khả năng chủ yếu của tổ chức.","Tạo ra những cơ hội nâng cao khả năng cho tổ chức","Tiếp cận gần hơn với những khách hàng tiềm năng."],1,""],[137,4,22,"Chiến lược bao hàm việc tìm kiếm cơ hội phát triển trong các thị trường mà doanh nghiệp đang hoạt động với những hàng hóa hay dịch vụ hiện có là:",["Chiến lược thâm nhập thị trường.","Chiến lược đa dạng hóa.","Chiến lược mở rộng thị trường.","Chiến lược phát triển sản phẩm."],0,""],[138,4,23,"Chiến lược bao hàm việc tìm kiếm những thị trường mới cho những sản phẩm hiện có là:",["Chiến lược thâm nhập thị trường.","Chiến lược đa dạng hóa.","Chiến lược mở rộng thị trường.","Chiến lược phát triển sản phẩm."],2,""],[139,4,24,"Chiến lược cho ra đời những sản phẩm mới hoặc cải tiến những sản phẩm hiện có được gọi là chiến lược gì?",["Chiến lược thâm nhập thị trường.","Chiến lược đa dạng hóa.","Chiến lược mở rộng thị trường.","Chiến lược phát triển sản phẩm."],3,""],[140,4,25,"Chiến lược đưa những sản phẩm mới thâm nhập vào những thị trường mới là chiến lược gì?",["Chiến lược thâm nhập thị trường.","Chiến lược đa dạng hóa sản phẩm","Chiến lược mở rộng thị trường.","Chiến lược phát triển sản phẩm."],1,""],[141,4,26,"MBO hiện nay được quan niệm là :",["Phương pháp đánh giá kết quả hoàn thành nhiệm vụ","Phương pháp đánh giá mục tiêu quản trị","Công cụ xây dựng kế hoạch chiến lược","Phương pháp quản trị theo mục tiêu"],3,""],[142,4,27,"Nguyên tắc SMART trong xây dựng mục tiêu là:",["Specific,Measurable, Achievable,Realistics,Timebound","Specific,Measurable, Achievable,Realistics, Threat","Strengths, Measurable, Achievable,Realistics,Timebound","Strength, Measurable, Achievable,Realistics, Threat"],0,"Đáp án A: Cụ thể, đo lường được, vừa sức, thực tế, có thời hạn."],[143,4,28,"Sự khác biệt cơ bản giữa thiết lập mục tiêu truyền thống và MBO:",["Các mục tiêu trong phương pháp truyền thống sẽ định hướng hoạt động quản trị","Các mục tiêu trong phương pháp truyền thống làm tiêu chí để đánh giá","Phương pháp truyền thống là quá trình đưa mục tiêu từ trên xuống còn MBO đưa mục tiêu từ trên xuống và từ dưới lên","Phương pháp MBO có nhiều mục tiêu bao quát các hoạt động khác nhau"],2,""],[144,4,29,"Mục tiêu nào sau đây được diễn đạt tốt nhất?",["Xây dựng thêm 6 siêu thị trong giai đoạn tới","Đạt doanh số gấp hai lần vào cuối năm","Nâng mức thu nhập bình quân của nhân viên bán hàng lên 5 triệu đồng/tháng vào năm 2017"],2,""],[145,4,30,"Trong ma trận tăng trưởng và tham gia thị trường của BCG, ô Question Marks:",["Chỉ các đơn vị kinh doanh có phần phân chia thị trường thấp yếu ở trong một thị trường có suất tăng trưởng chậm.","Chỉ người dẫn đầu trong một thị trường có độ tăng trưởng cao.","Chỉ hoạt động kinh doanh của công ty hoạt động trong một thị trường với mức tăng trưởng cao nhưng lại có phần tham gia thị trường thấp.","Xuất hiện khi suất tăng trưởng của thị trường hàng năm giảm xuống dưới 10%."],2,""],[146,4,31,"Trong ma trận tăng trưởng và tham gia thị trường của BCG, ô Stars:",["Chỉ các đơn vị kinh doanh có phần phân chia thị trường thấp yếu ở trong một thị trường có suất tăng trưởng chậm.","Chỉ người dẫn đầu trong một thị trường có độ tăng trưởng cao.","Chỉ hoạt động kinh doanh của công ty hoạt động trong một thị trường với mức tăng trưởng cao nhưng lại có phần tham gia thị trường thấp.","Xuất hiện khi suất tăng trưởng của thị trường hàng năm giảm xuống dưới 10%."],1,""],[147,4,32,"Trong ma trận tăng trưởng và tham gia thị trường của BCG, ô Dogs:",["Chỉ các đơn vị kinh doanh có phần phân chia thị trường thấp yếu ở trong một thị trường có suất tăng trưởng chậm.","Chỉ người dẫn đầu trong một thị trường có độ tăng trưởng cao.","Chỉ hoạt động kinh doanh của công ty hoạt động trong một thị trường với mức tăng trưởng cao nhưng lại có phần tham gia thị trường thấp.","Xuất hiện khi suất tăng trưởng của thị trường hàng năm giảm xuống dưới 10%."],0,""],[148,4,33,"Trong ma trận tăng trưởng và tham gia thị trường của BCG, ô Cash Cow:",["Chỉ các đơn vị kinh doanh có phần phân chia thị trường thấp yếu ở trong một thị trường có suất tăng trưởng chậm.","Chỉ người dẫn đầu trong một thị trường có độ tăng trưởng cao.","Chỉ hoạt động kinh doanh của công ty hoạt động trong một thị trường với mức tăng trưởng cao nhưng lại có phần tham gia thị trường thấp.","Xuất hiện khi suất tăng trưởng của thị trường hàng năm giảm xuống dưới 10%."],3,""],[149,4,34,"Khi công ty xác định mục tiêu chiến lược và ngân sách để giao phó cho mỗi đơn vị kinh doanh chiến lược, các mục tiêu cụ thể là:",["Xây dựng (build), phát triển (improve), duy trì (hold), gặt hái ngay (harvest).","Xây dựng (build), phát triển (improve), duy trì (hold), loại bỏ (disvest ).","Xây dựng (build), duy trì (hold), gặt hái ngay (harvest), loại bỏ (disvest ).","Phát triển (improve), duy trì (hold), loại bỏ (disvest ), gặt hái ngay (harvest)."],2,""],[150,4,35,"Chiến lược SO là:",["chiến lược sử dụng những điểm mạnh bên trong của doanh nghiệp để tận dụng những cơ hội bên ngoài.","chiến lược nhằm cải thiện những điểm yếu bên trong bằng cách tận dụng những cơ hội bên ngoài.","chiến lược sử dụng các điểm mạnh của doanh nghiệp để tránh khỏi hay giảm đi ảnh hưởng của những mối đe doạ bên ngoài.","chiến lược phòng thủ nhằm làm giảm đi những điểm yếu bên trong và tránh khỏi những mối đe doạ từ bên ngoài."],0,""],[151,4,36,"Sắp xếp các nội dung sau thành nhóm mục tiêu-chiến lược-chiến thuật: 1.Tăng cường quảng cáo 2.Tăng công suất sử dụng phòng 2% so với cùng kỳ năm trước 3.Đăng bài quảng cáo về khách sạn trên tạp chí Du lịch",["1-2-3","3-2-1","2-3-1","2-1-3"],3,""],[152,4,37,"Sắp xếp các nội dung sau thành nhóm mục tiêu-chiến lược-chiến thuật: 1.Giảm lượng phàn nàn của khách xuống 20% 2.Nâng cao chất lượng phục vụ khách 3. Tổ chức 1 buổi đào tạo về “kỹ năng chăm sóc khách hàng”",["1-2-3","3-2-1","2-3-1","2-1-3"],0,""],[153,4,38,"“Doanh nghiệp đang đứng trước những cơ hội khách quan thuận lợi, nhưng do những nhược điểm nội tại nên chưa thể khai thác được”. Doanh nghiệp cần lựa chọn chiến lược nào?",["Chiến lược SO","Chiến lược WO","Chiến lược ST","Chiến lược WT"],1,"File PDF gốc chưa in đậm đáp án câu này. Theo ma trận SWOT: cơ hội (O) + điểm yếu (W) → Chiến lược WO."],[154,4,39,"“Doanh nghiệp có những nhược điểm bên trong kết hợp với những rủi ro bên ngoài”. Doanh nghiệp cần lựa chọn chiến lược nào?",["Chiến lược SO","Chiến lược WO","Chiến lược ST","Chiến lược WT"],3,"Trong file PDF gốc đánh dấu *D. Chiến lược WT. Theo ma trận SWOT: điểm yếu (W) + đe dọa (T) → Chiến lược WT."],[155,4,40,"“Doanh nghiệp đang có những điểm mạnh bên trong nhưng lại gặp nhiều rủi ro bên ngoài”. Doanh nghiệp cần lựa chọn chiến lược nào?",["Chiến lược SO","Chiến lược WO","Chiến lược ST","Chiến lược WT"],2,"File PDF gốc chưa in đậm đáp án câu này. Theo ma trận SWOT: điểm mạnh (S) + đe dọa (T) → Chiến lược ST."],[156,5,1,"Chức năng tổ chức trong quản trị là:",["thành lập nên các bộ phận trong tổ chức để đảm nhận những hoạt động cần thiết, xác lập các mối quan hệ về quyền hạn và trách nhiệm giữa các bộ phận đó.","tạo ra môi trường làm việc thích hợp cho các cá nhân và cho cả tập thể trong quá trình thực hiện những nhiệm vụ và chuyên môn của mình","tác động tích cực đến việc sử dụng các nguồn lực một cách hiệu quả nhất.","Giảm thiểu những sai sót và lãng phí trong hoạt động quản trị."],0,""],[157,5,2,"Các doanh nghiệp nên lựa chọn:",["Cơ cấu tổ chức theo chức năng","Cơ cấu tổ chức theo trực tuyến","Cơ cấu tổ chức theo trực tuyến - chức năng","Cơ cấu tổ chức phù hợp"],3,""],[158,5,3,"Xác lập cơ cấu tổ chức trước hết phải căn cứ vào:",["Chiến lược của công ty","Quy mô của công ty","Đặc điểm ngành nghề","Nhiều yếu tố khác nhau"],0,""],[159,5,4,"Hành vi tổ chức chỉ nghiên cứu:",["Thái độ và hành vi quyết định đến kết quả của người lao động.","Cách bố trí công việc.","Năng suất lao dộng.","Kiếm được bao nhiêu tiền."],0,""],[160,5,5,"Công việc tổ chức của một tổ chức thường được xem xét trên những mặt nào?",["Tổ chức công nhân, tổ chức công việc.","Tổ chức nhân sự, tổ chức công việc, tổ chức lương bổng.","Tổ chức bộ máy, tổ chức nhân sự.","Tổ chức bộ máy, tổ chức công việc, tổ chức nhân sự."],3,""],[161,5,6,"Hành vi tổ chức có chức năng:",["Chức năng giải thích.","Chức năng dự đoán.","Chức năng kiểm soát.","Cả 3 phương án trên"],3,""],[162,5,7,"Một trong những hoạt động của chức năng tổ chức quản trị là:",["Tiến hành kiểm tra các hoạt động của nhân viên.","Thành lập các đơn vị cần thiết theo yêu cầu hoạt động của một tổ chức.","Quyết định lương cho nhân viên.","Kiểm tra năng lực của nhân viên"],1,""],[163,5,8,"Nguyên tắc thống nhất chỉ huy là:",["Mỗi người thừa hành chỉ có một người cấp trên và chỉ báo cáo, nhận lệnh của người đó mà thôi.","Bộ máy tổ chức được xây dựng khi chúng ta có mục tiêu, nhiệm vụ cho tổ chức đó.","Bộ máy phải có kết quả hoạt động cao nhất với chi phí thấp nhất.","Các bộ phận xây dựng phải cân đối giữa quyền hành, trách nhiệm và khối lượng công việc giữa các bộ phận"],0,""],[164,5,9,"Vai trò của tổ chức:",["Cơ chế quản trị vận hành thông suốt đảm bảo cho việc thực hiện mục tiêu.","Làm tốt chức năng tổ chức, tạo điều kiện sử dụng hiệu quả nhất nguồn nhân lực và các nguồn lực khác của tổ chức.","Tổ chức bộ máy hợp lý tạo môi trường làm việc thuận lợi để người lao động phát huy tốt năng lực.","Cả 3 phương án trên"],3,""],[165,5,10,"Doanh nghiệp qui mô lớn đòi hỏi chuyên môn hóa cao không nên sử dụng:",["Cơ cấu trực tuyến - chức năng","Cơ cấu chức năng","Cơ cấu ma trận","Cơ cấu trực tuyến"],3,""],[166,5,11,"Tầm hạn quản trị là gì?",["Năng lực cho phép nhà quản trị yêu cầu người khác hành động theo sự chỉ đạo của mình.","Số lượng nhân viên cấp dưới mà nhà quản trị có thể điều khiển hiệu quả.","giao quyền cho nhân viên cấp dưới trong một giới hạn nhất định","giao việc cho người khác thay mặt mình giải quyết một số công việc cụ thể"],1,""],[167,5,12,"“Giao việc cho người khác thay mặt mình giải quyết một số công việc cụ thể trong phạm vi chức năng nhiệm vụ của mình, nhưng vì lí do nào đó mà mình không đảm nhận được công việc” là khái niệm:",["Phân quyền","Ủy quyền","Bổ quyền","Gián quyền"],1,""],[168,5,13,"Mô hình cơ cấu tổ chức quản trị thường có đặc điểm:",["Ổn định","Không ổn định","Phức tạp","Đơn giản"],1,""],[169,5,14,"“Tránh hiện tượng người thừa hành thi hành nhiều mệnh lệnh khác nhau từ nhiều người phụ trách cấp trên khác nhau, thậm chí có những mệnh lệnh trái ngược nhau và phù hợp với chế độ 1 thủ trưởng, tăng cường trách nhiệm cá nhân” là ưu điểm của mô hình cơ cấu nào?",["Mô hình vĩ mô","Mô hình vi mô","Mô hình cơ cấu trực tuyến","Mô hình trực tuyến"],2,""],[170,5,15,"“Thu hút các chuyên gia vào công tác lãnh đạo, giải quyết các vấn đề chuyên môn tốt hơn và giảm bớt gánh nặng cho cán bộ chỉ huy chung của doanh nghiệp” là ưu điểm của mô hình cơ cấu nào?",["Mô hình cơ cấu chức năng","Mô hình cơ cấu trực tuyến","Mô hình trực tuyến","Mô hình ma trận"],0,""],[171,5,16,"Những yếu tố ảnh hưởng đến tầm hạn quản trị là:",["Năng lực của nhà quản trị","Trình độ, năng lực, ý thức của cấp dưới","Tính phức tạp, mức độ thay đổi công việc của cấp dưới","Cả 3 phương án trên"],3,""],[172,5,17,"Đâu là ưu điểm của cơ cấu tổ chức trực tuyến?",["Mệnh lệnh được thi hành nhanh","Giảm gánh nặng cho người lãnh đạo chung","Tận dụng được các chuyên gia vào công tác lãnh đạo","Dễ di chuyển các cán bộ có năng lực để thực hiện các dự án khác nhau"],0,""],[173,5,18,"Doanh nghiệp hoạt động trong môi trường cạnh tranh cao, tình hình sản xuất, kinh doanh nhiều biến động, nguồn lực khan hiếm, khách hàng thay đổi, nên chọn:",["Cơ cấu trực tuyến","Cơ cấu ma trận","Cơ cấu trực tuyến-chức năng","Cơ cấu trực tuyến-tham mưu"],1,""],[174,5,19,"Doanh nghiệp qui mô nhỏ, hoạt động đơn giản và ổn định nên sử dụng:",["Cơ cấu trực tuyến","Cơ cấu trực tuyến-chức năng","Cơ cấu ma trận","Cơ cấu trực tuyến-tham mưu"],0,""],[175,5,20,"Cố vấn pháp lý riêng cho Ban Giám đốc của một doanh nghiệp thuộc:",["Cấp cao trong hệ thống cấp bậc quản trị","Cấp thấp trong hệ thống cấp bậc quản trị","Không nằm trong hệ thống cấp bậc quản trị","Cấp trung trong hệ thống cấp bậc quản trị"],2,""],[176,5,21,"Nguyên nhân thường gặp nhất khiến các nhà quản trị không muốn phân quyền là do:",["Năng lực của cấp dưới kém","Thiếu lòng tin vào cấp dưới","Sợ cấp dưới là sai","Sợ mất thời gian"],1,""],[177,5,22,"Ủy quyền sẽ thành công khi:",["Cấp dưới có trình độ","Chú trọng tới kết quả","Gắn liền quyền hạn với trách nhiệm","Chọn đúng việc đúng người để ủy quyền"],3,""],[178,5,23,"Phân quyền trong quản trị được hiểu như thế nào?",["Là xu hướng phân tán các quyền ra quyết định trong một cơ cấu tổ chức","Là xu hướng tập trung quyền lực vào tay những nhà quản trị cấp cao","Là xu hướng tập trung quyền lực vào tay những nhà quản trị cấp thấp","Là giao phó quyền hạn cho người khác để thay quyền thực hiện một nhiệm vụ riêng biệt."],0,""],[179,5,24,"Doanh nghiệp qui mô nhỏ, hoạt động đơn giản và ổn định nên sử dụng",["Cơ cấu trực tuyến","Cơ cấu trực tuyến-chức năng","Cơ cấu ma trận","Cơ cấu chức năng"],0,""],[180,5,25,"Ưu điểm của tiêu chuẩn phân công và thành lập đơn vị theo các chức năng là:",["Bảo đảm sự thi hành các chức năng chủ yếu và sử dụng được kiến thức chuyên môn.","Tạo nên tình trạng trùng lặp trong tổ chức.","Nâng cao trình độ chuyên môn hóa trong sản xuất kinh doanh.","Dễ dàng cho việc kiểm tra đánh giá nhân viên."],0,""],[181,5,26,"Bộ phận nào không nằm trong cơ cấu chính thức của doanh nghiệp?",["Phòng marketing.","Hội đồng khoa học.","Phòng kế toán","Hội đồng thi đua, khen thưởng"],1,""],[182,5,27,"Theo lý thuyết Z, mô hình tổ chức có đặc điểm gì?",["Nhanh, linh động, tiết kiệm.","Tiết kiệm nhờ chuyên môn hóa và khả năng biết rõ của sản phẩm.","Tiết kiệm nhờ chuyên môn hóa","Số người,tỷ số nhân viên thôi việc giảm và tham gia tăng."],3,""],[183,5,28,"Đặc tính chung của lý thuyết Z là:",["Kích thích nhỏ, môi trường đơn giản và biến động.","Kích thích lớn, sản phẩm đa dạng","Ổn định kỹ thuật và môi trường.","Tổ chức có sản phẩm hoặc dịch vụ đa dạng."],2,""],[184,5,29,"Lợi ích của ủy quyền là:",["Giảm áp lực công việc nhờ đó nhà quản trị tập trung thời gian vào những việc chính yếu","Giảm được gánh nặng của trách nhiệm","Tăng cường được thiện cảm của cấp dưới","Tránh được những sai lầm đáng có"],0,""],[185,5,30,"Một doanh nghiệp có 20 nhân viên, tầm hạn quản trị 20 thì:",["Doanh nghiệp có 1 cấp","Doanh nghiệp có 2 cấp","Doanh nghiệp có 3 cấp","Doanh nghiệp có 4 cấp"],0,""],[186,5,31,"Lí do chính yếu khiến nhà quản trị nên phân quyền là:",["Giảm bớt được gánh nặng của công việc","Đào tạo kế cận","Có thời gian để tập trung vào công việc chính yếu","Tạo sự nỗ lực ở nhân viên"],2,""],[187,5,32,"Đối với doanh nghiệp vừa và nhỏ kinh doanh đơn ngành, kiểu phân chia bộ phận phù hợp nhất là:",["Phân chia bộ phận theo sản phẩm và dịch vụ","Phân chia theo bộ phận chức năng","Phân chia theo khu vực địa lý","Cơ cấu tổ chức theo kiểu ma trận"],0,""],[188,5,33,"Đặc điểm mô hình tổ chức ma trận có đặc điểm:",["Cơ cấu này có tính năng động cao dễ di chuyển các cán bộ có năng lực để thực hiện các dự án khác nhau","Tận dụng được các chuyên gia vào công tác lãnh đạo.","Giảm gánh nặng cho người lãnh đạo chung.","Mỗi cấp dưới chỉ có một cấp trên trực tiếp"],0,""],[189,5,34,"Một trong những nguyên nhân khiến nhà quản trị không muốn phân chia quyền cho nhân viên:",["Sợ bị cấp dưới lấn áp","Tin vào cấp dưới","Năng lực làm việc tốt","Khả năng lãnh đạo tốt"],0,""],[190,5,35,"Cơ cấu tổ chức dẫn đến tranh luận nhiều hơn hành động, có nguy cơ tạo thành một tổ chức không có người thực sự lãnh đạo vì không tôn trọng nguyên tắc thống nhất chỉ huy là:",["Cơ cấu ma trận","Cơ cấu hỗn hợp","Cơ cấu phân ngành","Cơ cấu chức năng"],3,""],[191,5,36,"“Mức độ độc lập trong hoạt động dành cho mọi người để tạo ra khả năng sử dụng những quyết đoán của họ thông qua việc trao cho họ quyền ra các quyết định” là khái niệm:",["Tập quyền","Ủy quyền","Phân quyền","Quyền lực"],3,""],[192,5,37,"Tiêu chí quan trọng nhất để lựa chọn, bố chí cán bộ quản lý vào bộ máy tổ chức của doanh nghiệp.",["Đạo đức tốt, có kiến thức cần thiết và sức khỏe để đảm đương nhiệm vụ.","Nhanh nhẹn, tháo vát, kiên trì trong công việc.","Sáng tạo và có nhiều sáng kiến.","Tất cả các phương án trên"],3,""],[193,5,38,"Bạn mới được tuyển vào làm trưởng phòng có quy mô lớn cho một công ty, bạn biết 1 số nhân viên trong phòng nghĩ rằng họ xứng đáng được làm trưởng phòng, khi đó bạn phải làm gì",["Nói chuyện ngay với nhân viên đó về vấn đề này","Lờ đi và hy vọng mọi chuyện sẽ đi qua","Nhận ra vấn đề tập trung vào công việc và cố gắng làm việc cho họ cần mình","Họp phòng và giải thích với tất cả các nhân viên trong phòng"],2,""],[194,5,39,"Cùng một lúc, một cấp dưới nhận được lệnh có nội dụng trái nhau của 2 cấp trên quyền lực ngang nhau (ví dụ các phó tổng giám đốc), thì hành động xử lý nào là đúng?",["Không thi hành lệnh nào cả, báo cáo với các cấp trên, chờ ý kiến của cấp trên gần nhất, trực tiếp nhất.","Thực hiện cả hai lệnh.","Thực hiện lệnh đến sớm trước.","Báo cáo lên cấp trên cao hơn."],0,""],[195,5,40,"Một cán bộ quản lý cấp cơ sở nhận được 2 chỉ thị có nội dụng trái nhau của cán bộ quản lý cấp giữa và cấp cao thì xử lý như thế nào là đúng nhất:",["Thi hành chỉ thị của cán bộ quản lý cấp cao và thông báo cho cán bộ quản lý cấp giữa biết lý do không thực hiện đợc chỉ thị của cấp đó.","Thi hành chỉ thị của cán bộ quản lý cấp thấp","Thi hành chỉ thị của cả 2 cán bộ quản lý cấp giữa và cấp cao.","Không thi hành chỉ thị nào cả"],0,""],[196,6,1,"Chức năng lãnh đạo trong quản trị là gì?",["Vạch ra các mục tiêu và phương hướng phát triển tổ chức","Bố trí lực lượng thực hiện các mục tiêu của tổ chức","Động viện khuyến khích nhân viên","Cả 3 phương án trên"],3,""],[197,6,2,"Đâu là phong cách lãnh đạo trong quản trị ?",["Tự chủ","Chủ quan","Khách quan","Dân chủ"],3,""],[198,6,3,"Các nhu cầu bậc cao của con người trong tháp nhu cầu Maslow là gì?",["Nhu cầu tự trọng, nhu cầu an toàn và xã hội","Nhu cầu xã hội, nhu cầu tự trọng và tự thể hiện","Nhu cầu sinh học, nhu cầu xã hội và nhu cầu an toàn","Nhu cầu địa vị, nhu cầu phát triển và nhu cầu thành tựu"],1,""],[199,6,4,"Các nhu cầu bậc thấp trong tháp nhu cầu của Maslow là gì?",["Nhu cầu về sinh lý, nhu cầu về an ninh hoặc an toàn","Nhu cầu về sinh lý, nhu cầu về sự tôn trọng","Nhu cầu về sự tộn trọng, nhu cầu tự thân vận động","Nhu cầu về sự tôn trọng, nhu cầu về liên kết và chấp nhận"],0,""],[200,6,5,"Động cơ hành động của con người xuất phát mạnh nhất từ:",["Phần thưởng hấp dẫn","Các nhu cầu bậc cao","Các nhu cầu chưa được thỏa mãn","Các nhu cầu trong tháp nhu cầu của Maslow"],2,""],[201,6,6,"Lãnh đạo là tìm cách gây ảnh hưởng đến người khác nhằm đạt được:",["kế hoạch của tổ chức","mục tiêu của tổ chức","kết quả của tổ chức","lợi nhuận của tổ chức"],1,""],[202,6,7,"Khi lựa chọn phong cách lãnh đạo cần tính đến :",["Đặc điểm của nhà quản trị","Đặc điểm của cấp dưới","Tình huống cụ thể","Cả 3 phương án trên"],3,""],[203,6,8,"Theo thuyết về bản chất con người của Mc. Gregor, người có bản chất X là người :",["Lười biếng, không thích làm việc, chỉ làm việc khi bị bắt buộc","Ham thích làm việc, biết tự kiểm soát, có khả sáng tạo","Ham thích làm việc, sẵn sàng nhận trách nhiệm","Lười biếng, chỉ làm việc khi được khích lệ, động viên."],0,""],[204,6,9,"Theo thuyết về bản chất con người của Mc. Gregor, người có bản chất Y là người :",["Lười biếng, không thích làm việc, chỉ làm việc khi bị bắt buộc","Ham thích làm việc, biết tự kiểm soát, có khả sáng tạo","Lười biếng, không muốn nhận trách nhiệm","Ham thích làm việc, sẵn sàng nhận trách nhiệm"],1,""],[205,6,10,"Lý thuyết động viên của Herzberg đề cập đến :",["Yếu tố bình thường và yếu tố động viên trong quản trị","Các loại nhu cầu của con người","Sự mong muốn của nhân viên","Điều kiện làm việc"],0,""],[206,6,11,"Động viên được thực hiện để :",["Thỏa mãn một nhu cầu nào đó của nhân viên","Xác định mức lương và thưởng hợp lí","Xây dựng một môi trường làm việc tốt","Tạo ra sự nỗ lực cho nhân viên trong công việc"],3,""],[207,6,12,"Theo thuyết 2 yếu tố của Herzberg, yếu tố bình thường là :",["Sự thành đạt","Công việc mang tính chất thách thức","Điều kiện làm việc","Tiền lương"],2,""],[208,6,13,"Theo thuyết Z của William Ouchi:",["Không có người nào hoàn toàn có bản chất như thuyết X hoặc Y","Thái độ lao động tuỳ thuộc vào cách thức họ được sử dụng","Con người sẽ hăng hái, nhiệt tình khi họ được tham gia vào làm quyết định","Cả 3 phương án trên"],3,""],[209,6,14,"Để quản lí thông tin tốt, nhà quản trị cần phải biết:",["Cân bằng thông tin chính thức và phi chính thức","Chịu khó đọc các báo cáo chuyên ngành","Yêu cầu nhân viên thực hiện các báo cáo","Lắng nghe"],0,""],[210,6,15,"Đóng góp của Maslow đối với quản trị là chỉ ra được tầm quan trọng của:",["Phát hiện nhu cầu","Tạo cơ hội cho nhân viên ra quyết định","Tạo cơ hội cho nhân viên khẳng định mình","Thỏa mãn các nhu cầu để động viên nhân viên"],3,""],[211,6,16,"Theo thuyết 2 yếu tố của Herzberg, yếu tố động viên là :",["Lương bổng","Công việc mang tính chất thách thức","Điều kiện làm việc","Sự bổ nhiệm"],1,""],[212,6,17,"Theo thuyết 2 yếu tố của Herzberg, “điều kiện làm việc” thuộc nhóm:",["Nhân tố duy trì","Nhân tố thúc đẩy","Nhân tố tạo động lực","Nhân tố phát triển"],0,""],[213,6,18,"Cách hiểu nào sau đây là đúng về chức năng lãnh đạo trong quản trị?",["Lãnh đạo tìm cách ra lệnh đến người khác để đạt được mục tiêu của tổ chức.","Lãnh đạo tìm cách gây ảnh hưởng đến người khác để đạt được mục tiêu của tổ chức.","Lãnh đạo tìm cách bắt buộc đến người khác để đạt được mục tiêu của tổ chức.","Lãnh đạo tìm cách tác động đến người khác để đạt được mục tiêu của tổ chức."],1,""],[214,6,19,"Tiêu chuẩn đối với người lao động có thể tập trung về:",["Thể chất","Tính năng","Kỹ năng","Cả 3 phương án trên"],3,""],[215,6,20,"Trong quản trị, “động viên” được hiểu là:",["tạo ra sự nỗ lực hơn ở nhân viên trong quá trình thực hiện nhiệm vụ của tổ chức trên cơ sở thỏa mãn nhu cầu cá nhân.","tạo ra sự thích thú hơn ở nhân viên trong quá trình thực hiện nhiệm vụ của tổ chức trên cơ sở thỏa mãn nhu cầu cá nhân.","tạo ra sự vui vẻ hơn ở nhân viên trong quá trình thực hiện nhiệm vụ của tổ chức trên cơ sở thỏa mãn nhu cầu cá nhân.","tạo ra sự quan tâm hơn ở nhân viên trong quá trình thực hiện nhiệm vụ của tổ chức trên cơ sở thỏa mãn nhu cầu cá nhân."],0,""],[216,6,21,"Để huấn luyện nhân viên, nhà quản trị thường dùng kỹ năng nào trong số các kỹ năng cơ bản của nhà quản trị?",["Kỹ thuật","Nhân sự","Giải quyết vấn đề","Tư duy"],0,""],[217,6,22,"Các tổ chức (doanh nghiệp) cần thực hiện đào tạo nhân viên khi nào?",["Khi mới làm việc","Trong quá trình làm việc","Đáp ứng các yêu cầu công việc trong tương lai","Cả 3 phương án trên"],3,""],[218,6,23,"Thông tin được tiếp nhận thông dụng nhất ở dạng nào sau đây?",["Mạng thông tin","Văn bản, chữ viết","Lời nói, chữ viết","Ngôn ngữ, văn bản"],2,""],[219,6,24,"Đổi với người mang bản chất X, nhà quản trị nên nhấn mạnh đến biện pháp:",["Kích thích bằng vật chất, đôn đốc và kiểm tra thường xuyên","Tôn trọng ý kiến, khuyến khích tính chủ động và sáng tạo","Nên có chính sách sử dụng người dài hạn","Tạo môi trường làm việc tốt"],0,""],[220,6,25,"Đối với người mang bản chất Y, nhà quản trị nên nhấn mạnh đến biện pháp:",["Kích thích bằng vật chất, đôn đốc và kiểm tra thường xuyên","Tôn trọng ý kiến, khuyến khích tính chủ động và sáng tạo","Cập nhật thông tin cho nhân viên","Tạo môi trường làm việc tốt"],1,""],[221,6,26,"Trong phong cách lãnh đạo dân chủ, nhà quản trị tiếp nhận thông tin theo chiều nào?",["Chiều ngang","Chiều dọc","Hai chiều","Một chiều từ trên xuống"],2,""],[222,6,27,"Trong phong cách lãnh đạo tự do, nhà quản trị tiếp nhận thông tin theo chiều nào?",["Chiều ngang","Chiều dọc","Hai chiều","Một chiều từ trên xuống"],0,""],[223,6,28,"Các yếu tố động viên liên quan đến:",["Tính chất và nội dung công việc, những phần thưởng","Cá nhân, tổ chức","Bối cảnh làm việc hoặc phạm vi công việc","Sự an toàn"],0,""],[224,6,29,"“Khi nhu cầu được thỏa mãn nó không còn là động cơ thúc đẩy”. Quan điểm này là của ai?",["Taylor","Maslow","Herberg","Mac Gregor"],1,""],[225,6,30,"Cách thức nào được sử dụng để động viên nhân viên?",["Chọn người phù hợp với công việc","Đảm bảo các mục tiêu có thể đạt được","Nới lỏng sự giám sát","Sử dụng các mục tiêu thách thức"],2,""],[226,6,31,"Động lực làm việc của con người xuất phát từ yếu tố nào sau đây?",["5 cấp bậc nhu cầu","Nhu cầu bậc cao","Nhu cầu chưa được thỏa mãn","Những gì mà nhà quản trị đã làm cho người lao động"],2,""],[227,6,32,"Khái niệm Nhóm được hiểu là:",["Tập hợp từ 3 người trở lên","Có chung mục tiêu, nhiệm vụ","Có sự hợp tác và mối quan hệ giữa các thành viên","Cả 3 phương án trên"],3,""],[228,6,33,"Đâu không phải là lợi ích của làm việc nhóm?",["Tập hợp nhiều ý tưởng","Phát huy trí tuệ tập thể","Vấn đề cá nhân ảnh hưởng công việc chung","Tăng hiệu quả công việc"],2,""],[229,6,34,"5 nguyên tắc sử dụng ngôn ngữ trong giao tiếp, đàm phán:",["Clean, complete, correct, courteou, concise","Clear, complete, correct, courteous, concise","Clear, complex, courteous, concise, correct","Clean, complex, correct,courteou, concise"],1,"Đáp án B: Rõ ràng, đầy đủ, chính xác, lịch sự, ngắn gọn"],[230,6,35,"Đóng góp của Maslow đối với quản trị là chỉ ra tầm quan trọng của:",["phát hiện nhu cầu","Tạo cơ hội cho nhân viên ra quyết định","Tạo cơ hội cho nhân viên khẳng định mình","Thỏa mãn các nhu cầu để động viên nhân viên"],3,""],[231,6,36,"Khi một nhân viên thỏa mãn hơn trong công việc của họ:",["Họ sẽ tạo ra năng suất công việc cao hơn","Họ sẽ yêu nghề hơn","Họ sẽ có thu nhập tốt hơn","Họ sẽ nỗ lực hơn để đạt mục tiêu mà cấp trên giao"],3,""],[232,6,37,"Theo Joshua D. Guilar, thời lượng dùng các kỹ năng hiệu quả:",["Nghe 16%, nói 53%, đọc 17%, viết 14%","Nghe 17%, nói 53%, đọc 14%, viết 16%","Nghe 53%, nói 16%, đọc 17%, viết 14%","Nghe 53%, nói 17%, đọc 16%, viết 14%"],2,""],[233,6,38,"Doanh nghiệp tổ chức kì nghỉ tại Nha Trang cho công nhân viên là đáp ứng loại nhu cầu?",["Xã hội","Tự trọng","Sinh học","Nhu cầu giao tiếp"],0,""],[234,6,39,"Đối với những nhân viên mới muốn học việc một cách nhanh chóng, những nhân viên khó giám sát và những nhân viên tạm thời, nhà quản trị nên sử dụng phương pháp lãnh đạo nào?",["Giáo dục, vận động, tuyên truyền","Kinh tế","Hành chính","Tâm lý xã hội"],2,""],[235,6,40,"Doanh nghiệp xây dựng nhà ăn, tập thể cho nhân viên là đáp ứng nhu cầu về:",["An toàn","Sinh học","Sự tôn trọng","Hiểu biết"],1,""],[236,7,1,"Kiểm tra quản trị là nỗ lực có hệ thống nhằm thiết lập:",["những tiêu chuẩn để so sánh thành tựu thực hiện với định mức đã đề ra.","những tiêu chuẩn, những hệ thống phản hồi thông tin, so sánh thành tựu thực hiện được với định mức đã đề ra, đảm bảo nguồn lực đã và đang được thực hiện có hiệu quả nhất để đạt được mục tiêu của tổ chức.","những hệ thống phản hồi để đảm bảo nguồn lực đã và đang được thực hiện có hiệu quả.","những tiêu chuẩn, những thành tựu đã đạt được, so sánh nó với định mức đã đề ra, đảm bảo nguồn lực đã và đang được thực hiện có hiệu quả nhất để đạt được mục tiêu của tổ chức."],1,""],[237,7,2,"Mục đích của kiểm tra quản trị là:",["Bảo đảm kết quả đạt được phù hợp mục tiêu của tổ chức.","Bảo đảm việc thực hiện theo đúng kế hoạch","Để đánh giá kết quả làm việc của nhân viên","Để giảm thiểu chi phí quản trị"],0,""],[238,7,3,"Kiểm tra là quá trình:",["rà soát việc thực hiện công việc của cấp dưới","xác lập tiêu chuẩn, đo lường kết quả, phát hiện sai lệch và đưa ra biện pháp điều chỉnh","phát hiện sai sót của nhân viên và thực hiện biện pháp kỷ luật","tổ chức định kỳ hàng tháng"],1,""],[239,7,4,"Mối quan hệ giữa hoạch định và kiểm tra:",["Kiểm tra giúp điều chỉnh hợp lý và kịp thời","Kiểm tra giúp phát hiện những sai lệch giữa thực hiện và kế hoạch","Mục tiêu trong kế hoạch là tiêu chuẩn kiểm tra","Cả 3 phương án trên"],3,""],[240,7,5,"Trong giáo trình Quản trị học của TS Phan Thị Minh Châu thì chức năng cuối cùng của hoạt động quản trị là gì?",["Tổ chức","Kiểm tra","Hoạch định","Lãnh đạo"],1,""],[241,7,6,"Phát biểu nào không phải là mục đích của kiểm tra quản trị ?",["Làm sáng tỏ và đề ra những kết quả mong muốn chính xác hơn theo thứ tự quan trọng.","Phát hiện kịp thời những vấn đề và những đơn vị bộ phận chịu trách nhiệm để sửa sai.","Làm phức tạp hóa các vấn đề ủy quyền, chỉ huy, quyền hành và trách nhiệm.","Phác thảo các tiêu chuẩn tường trình báo cáo để loại bớt những gì ít quan trọng"],2,""],[242,7,7,"Chủ thể kiểm tra là ai?",["Mọi cấp quản trị","Người làm công ăn lương trong tổ chức","Ban kiểm soát","Kiểm tra được tiến hành ở mọi cấp, mọi chức năng quản trị"],3,""],[243,7,8,"Nhà quản trị cần làm gì trong công tác kiểm tra ?",["Theo dõi thường xuyên công việc","Sử dụng các biện pháp kiểm tra thích hợp.","Giải thích các báo cáo và số liệu kiểm tra hàng ngày","Cả 3 phương án trên"],3,""],[244,7,9,"Phát biểu nào không đúng đối với chức năng kiểm tra trong quản trị?",["Kiểm tra là khâu sau cùng trong chức năng quản trị","Công tác kiểm tra có thể giải quyết được mọi vấn đề.","Nhà quản trị cần phải theo dõi thường xuyên công việc và sử dụng biện pháp kiểm tra hữu hiệu trong công tác kiểm tra.","Nhà quản trị cần khéo léo phát huy tác dụng của kiểm tra, cần có năng lực giải thích các số liệu thống kê và bảng biểu."],1,""],[245,7,10,"Tại sao mỗi doanh nghiệp cần xây dựng cơ chế kiểm tra theo những yêu câu riêng?",["Vì các tổ chức đều có hoạt động riêng biệt.","Vì các doanh nghiệp có mục tiêu hoạt động khác nhau.","Vì các doanh nghiệp có những con người khác nhau","Cả 3 phương án trên"],3,""],[246,7,11,"Các nguyên tắc xây dựng cơ chế kiểm tra là của ai ?",["Koontz và O’Donnell.","Maslow","Henry","Taylor"],0,""],[247,7,12,"Tại sao phải phác thảo các tiêu chuẩn tường trình báo cáo trong kiểm tra quản trị ?",["Để loại bớt những gì ít quan trọng hay không cần thiết","Để xác định và dự đoán những chiều hướng chính và thay đổi cần thiết.","Để đơn giản hóa các vấn đề ủy quyền, chỉ huy, quyền hành, trách nhiệm.","Để tăng năng suất và đem lại lợi nhuận cao."],0,""],[248,7,13,"Tại sao nhà quản trị phải hiểu rõ các thông tin thu thập được trong quá trình kiểm tra?",["Vì nó giúp nhà quản trị nắm được điều gì đang xảy ra.","Vì nó giúp nhà quản trị nắm được điều gì đang xảy ra và đưa ra quyết định.","Vì nó thể hiện năng lực của nhà quản trị","Vì nó giúp nhà quản trị đưa ra các quyết định"],1,""],[249,7,14,"Việc kiểm tra cần phải:",["Khách quan, tiết kiệm","Khách quan, phù hợp, tiết kiệm, đưa đến hành động","Phù hợp, tiết kiệm, đưa đến hành động","Khách quan, phù hợp, tiết kiệm"],1,""],[250,7,15,"Theo mức độ tổng quát của nội dung kiểm tra, kiểm tra toàn bộ nhằm:",["Đánh giá việc thực hiện mục tiêu, kế hoạch của doanh nghiệp một cách tổng thể.","Thực hiện đối với từng lĩnh vực, bộ phận, phân hệ cụ thể của doanh nghiệp.","Thực hiện đối với những con người cụ thể trong doanh nghiệp.","giám sát thường xuyên trong mọi thời điểm đối với đối tượng kiểm tra."],0,""],[251,7,16,"Thứ tự đúng của tiến trình kiểm tra căn bản:",["Hoạt động - Phát hiện sai lầm - sửa chữa - hoạt động","Hoạt động - sửa chữa – phát hiện sai lầm","Sữa chữa - phát hiện sai lầm - hoạt động - sửa chữa","Sửa chữa- hoạt động- phát hiện sai lầm- sửa chữa."],0,""],[252,7,17,"Kiểm tra là chức năng được thực hiện:",["Đan xen vào tất cả các chức năng khác của quản trị","Sau khi đã hoạch định và tổ chức công việc","Khi có vấn đề bất thường","Để đánh giá kết quả"],0,""],[253,7,18,"Mối quan hệ giữa hoạch định và kiểm tra:",["Kiểm tra giúp điều chỉnh kế hoạch hợp lý và kịp thời","Kiểm tra giúp phát hiện những sai lệch giữa thực hiện và kế hoạch","Mục tiêu trong kế hoạch là tiêu chuẩn kiểm tra","Cả 3 phương án trên"],3,""],[254,7,19,"Trong công tác kiểm tra nhà quản trị nên:",["Phân cấp và khuyến khích sự tự giác của mỗi bộ phận và mỗi người","Giao hoàn toàn cho cấp dưới tự kiểm tra","Tự thực hiện trực tiếp các công tác kiểm tra","Để mọi cái tự nhiên, không cần kiểm tra"],0,""],[255,7,20,"Trong việc sửa chữa sai:",["Có thể sửa lại kế hoạch, phân công lại, thêm nhân viên","Việc sửa chữa sai lầm chỉ có chức năng kiểm tra","Không thể sửa lại kế hoạch, phân công, chỉ được them nhân viên để điều chỉnh.","Có thể sửa lại kế hoạch, phân công lại, thêm nhân viên và là nơi mà chức năng quản trị gặp gỡ các chức năng khác."],3,""],[256,7,21,"Theo góc độ nhìn nhận của bộ môn quản trị học, có bao nhiêu công cụ kiểm tra?",["3","4","5","6"],1,""],[257,7,22,"Tiêu chuẩn trong quy trình kiểm tra là gì?",["Cơ sở để đo lường kết quả bằng các chỉ tiêu khác nhau.","Cơ sở để đo lường kết quả chỉ bằng chỉ tiêu định lượng là số giờ công và số lượng phế phẩm.","Cơ sở để đo lường kết quả bằng các chỉ tiêu định lượng là đơn vị tiền tệ, doanh thu.","Cơ sở để đo lường kết quả bằng các chỉ tiêu định lượng như số giờ công, số lượng phế phẩm, đơn vị tiền tệ như chi phí, doanh thu hoặc bất cứ khái niệm nào để đo lường thành quả."],3,""],[258,7,23,"Tại sao phải đo lường thành quả?",["Để so sánh với tiêu chuẩn và từ đó có biện pháp sửa chữa kịp thời.","Để chuẩn bị kế hoạch hoạt động sắp tới cho doanh nghiệp.","Để xác định được mục tiêu tiếp theo của công ty","Để đánh giá việc thực hiện kế hoạch"],0,""],[259,7,24,"Việc đo lường sẽ trở nên dễ hơn khi:",["Các tiêu chuẩn được xác định đúng đắn.","Xác định được thành quả của nhân viên","Không xác định được các tiêu chuẩn đúng đắn.","Xác định được mục tiêu tiếp theo"],0,""],[260,7,25,"Chức năng kiểm tra trong quản trị sẽ mang lại tác dụng là:",["Đánh giá được toàn bộ quá trình quản trị và có những giải pháp thích hợp.","Làm nhẹ gánh nặng cho cấp chỉ huy, dồn việc xuống cho cấp dưới.","Qui trách nhiệm được những người sai sót.","Cấp dưới sẽ tự nâng cao trách nhiệm hơn vì sợ bị kiểm tra và bị phát hiện ra các sai sót."],0,""],[261,7,26,"Theo góc độ nhìn nhận của bộ môn quản trị học,hình thức nào có thể thay thế cho kiểm tra trực tiếp?",["Chọn lọc, văn hóa tổ chức, đánh giá thái độ.","Chọn lọc, tiêu chuẩn hóa, huấn luyện, văn hóa của tổ chức","Chọn lọc, văn hóa của tổ chức, tiêu chuẩn hóa, huấn luyện, đánh giá thái độ.","Tiêu chuẩn hóa, huấn luyện, đánh giá thái độ"],2,""],[262,7,27,"Một hệ thống kiểm tra tốt và hữu hiệu phải:",["Bao gồm việc kiểm tra căn bản.","Kiểm tra nhằm tiên liệu trước các thành quả tương lai.","Bao gồm việc kiểm tra mang tính chất dự phòng, tức là kiểm tra nhằm tiên liệu trước sai sót sẽ xảy ra.","Dự báo được các yếu tố rủi ro"],2,""],[263,7,28,"Tại sao phải nhấn mạnh đến việc kiểm tra mang tính dự phòng?",["Vì tiến trình lâu dài của hoạt động kiểm tra.","Vì tiến trình kiểm tra căn bản không quan trọng.","Vì mọi bước trong tiến trình đều được thực hiện nhanh chóng.","Vì để xác định tiêu chuẩn đúng đắn trong kiểm tra"],0,""],[264,7,29,"Mối quan hệ giữa hoạch định và kiểm tra:",["Mục tiêu đề ra cho hoạch định là tiêu chuẩn để kiểm tra","Hoạch định là công đoạn đầu tiên, kiểm tra là công đoạn cuối cùng.","Hoạch định và kiểm tra là hai công đoạn hoàn toàn tách biệt","Kết quả kiểm tra là cơ sở để hoạch định."],0,""],[265,7,30,"Kiểm tra chỉ được xem là đúng khi nào?",["Khi những sai lệch so với kế hoạch được tiến hành điều chỉnh, thông qua làm lại kế hoạch, sắp xếp tổ chức, điều động, đào tạo lại nhân viên và thay đổi phong cách lãnh đạo.","Khi nhận ra sai lệch trong khi tiến hành kiểm tra mà không sửa chữa.","Khi việc kiểm tra được điều chỉnh qua làm lại kế hoạch","Khi tiến hành điều chỉnh sau kiểm tra qua thay đổi cách lãnh đạo"],0,""],[266,7,31,"Trong công tác kiểm tra, nhà quản trị nên",["Phân cấp và khuyến khích sự tự giác của mỗi bộ phận và mỗi người","Giao hoàn toàn cho cấp dưới tự kiểm tra","Tự thực hiện trực tiếp các công tác kiểm tra","Để mọi cái tự nhiên, không cần kiểm tra"],0,""],[267,7,32,"Nhà quản trị cần kiểm soát khi nào?",["Trong quá trình thực hiện kế hoạch đã giao","Trước khi thực hiện","Sau khi thực hiện","Cả 3 phương án trên"],3,""],[268,7,33,"Kiểm tra là chức năng được thực hiện",["Đan xen vào tất cả các chức năng khác của quản trị","Sau khi đã hoạch định và tổ chức công việc","Khi có vấn đề bất thường","Để đánh giá kết quả"],0,""],[269,7,34,"Bước nào không nằm trong tiến trình kiểm tra dự phòng:",["Xác định sai lầm.","Đo lường kết quả thực tế.","Đánh giá điểm mạnh và yếu của tổ chức.","Phân tích nguyên nhân sai lầm"],2,""],[270,7,35,"Theo góc độ nhìn nhận của bộ môn quản trị học, loại kiểm tra nào ít tốn kém mà hiệu quả nhất?",["Kiểm tra trong thực hiện","Kiểm tra lường trước","Kiểm tra sau thực hiện","Các loại hình tốn kém như nhau"],1,""],[271,7,36,"Theo góc độ nhìn nhận của bộ môn quản trị học, công cụ kiểm tra nào được sử dụng nhiều hơn?",["Kế hoạch ngân quỹ","Báo cáo và phân tích chuyên môn","Quan sát cá nhân","Kỹ thuật phân tích thống kê"],3,""],[272,7,37,"Chức năng kiểm tra trong quản trị sẽ mang lại tác dụng là:",["Đánh giá được toàn bộ quá tình quản trị và có những giải pháp thích hợp.","Làm nhẹ gánh nặng cho cấp chỉ huy, dồn việc xuống cho cấp dưới.","Qui trách nhiệm được những người sai sót.","Cấp dưới sẽ tự nâng cao trách nhiệm hơn vì sợ bị kiểm tra và bị phát hiện ra các bê bối."],0,""],[273,7,38,"Những hình thức có thể thay thế cho kiểm tra trực tiếp là:",["Chọn lọc, văn hóa tổ chức, đánh giá thái độ.","Chọn lọc, tiêu chuẩn hóa, huấn luyện, văn hóa của tổ chức","Chọn lọc, văn hóa của tổ chức, tiêu chuẩn hóa, huấn luyện, đánh giá thái độ.","Tiêu chuẩn hóa, huấn luyện, đánh giá thái độ"],2,""],[274,7,39,"Kỹ thuật kiểm tra bằng việc đánh giá mức độ hoàn thành mục tiêu mà người lao động đã cam kết là:",["Quan sát cá nhân","Quản trị bằng mục tiêu","Kiểm soát quan liêu","Kỹ thuật phân tích thống kê"],1,""],[275,7,40,"Theo H.Koontz và O’Donnell, cơ chế kiểm soát cần phải được thiết kế trên:",["kế hoạch hoạt động của doanh nghiệp và căn cứ theo cấp bậc của đối tượng được kiểm soátvà căn cứ theo cấp bậc của đối tượng được kiểm soát","các hoạt động của doanh nghiệp và căn cứ theo cấp bậc của đối tượng được kiểm soát","văn hóa doanh nghiệp và căn cứ theo cấp bậc của đối tượng được kiểm soát.","cơ sở khách quan và căn cứ theo cấp bậc của đối tượng được kiểm soát."],0,""]]};
+
+  (function () {
+    'use strict';
+
+    // Unpack compact dataset
+    const CHAPTERS = RAW_QUIZ.chapters; // [{id, code, name, title, count}]
+    const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const QUESTIONS = RAW_QUIZ.questions.map(row => ({
+      id: row[0],
+      chapterId: row[1],
+      num: row[2],
+      q: row[3],
+      options: row[4], // array of strings
+      answerIndex: row[5],
+      note: row[6] || ''
+    }));
+    const Q_MAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+
+    const STORAGE_KEY = 'qth_quiz_state_v1';
+
+    function defaultState() {
+      return {
+        tab: 'quiz',                // 'quiz' | 'wrong' | 'chapters' | 'browse'
+        chapterFilter: 0,           // 0 = all chapters
+        wrongChapterFilter: 0,      // 0 = all wrong
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        autoRemoveWrong: true,
+        hideBrowseAnswers: false,
+        showSettings: false,
+        answers: {},                // { [qId]: { chosenIdx, correct } } (for main practice history)
+        sessionAnswers: {},         // temporary answers for current wrong-redo run
+        wrongIds: [],               // persistent list of question IDs answered wrong & not yet cleared
+        bookmarks: [],              // persistent starred question IDs
+        positions: { 'quiz:0': 0 }, // saved index per mode:chapter
+        browseChapter: 0,
+        browseFilter: 'all',        // 'all' | 'wrong' | 'bookmark'
+        browseQuery: '',
+        browseLimit: 40,
+        orders: {}                  // cached shuffled order arrays keyed by mode:chapter
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed, { sessionAnswers: {} });
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let optionOrderCache = {}; // { [qId]: [origIdx, ...] } for current session when shuffleOptions is on
+    let confirmReset = false;
+    let showSummary = false;
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        const toSave = Object.assign({}, state);
+        delete toSave.sessionAnswers;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function stripAccents(str) {
+      return String(str)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function isWrongMode() {
+      return state.tab === 'wrong';
+    }
+
+    function activeChapterFilter() {
+      return isWrongMode() ? state.wrongChapterFilter : state.chapterFilter;
+    }
+
+    function activeKey() {
+      return `${isWrongMode() ? 'wrong' : 'quiz'}:${activeChapterFilter()}`;
+    }
+
+    // Track frozen list for the current wrong-redo session so items don't disappear mid-click
+    let wrongSessionIds = null;
+
+    function buildBaseIds(mode, chId) {
+      if (mode === 'wrong') {
+        const set = new Set(state.wrongIds);
+        return QUESTIONS
+          .filter(q => set.has(q.id) && (chId === 0 || q.chapterId === chId))
+          .map(q => q.id);
+      }
+      return QUESTIONS
+        .filter(q => chId === 0 || q.chapterId === chId)
+        .map(q => q.id);
+    }
+
+    function getActiveIds() {
+      const mode = isWrongMode() ? 'wrong' : 'quiz';
+      const chId = activeChapterFilter();
+      const key = activeKey();
+
+      if (mode === 'wrong') {
+        if (!wrongSessionIds || wrongSessionIds.key !== key) {
+          let ids = buildBaseIds('wrong', chId);
+          if (state.shuffleQuestions) ids = shuffleArr(ids);
+          wrongSessionIds = { key, ids };
+        }
+        return wrongSessionIds.ids;
+      }
+
+      const base = buildBaseIds('quiz', chId);
+      if (!state.shuffleQuestions) {
+        return base;
+      }
+      const cached = state.orders[key];
+      if (cached && cached.length === base.length) {
+        return cached;
+      }
+      const shuffled = shuffleArr(base);
+      state.orders[key] = shuffled;
+      saveState();
+      return shuffled;
+    }
+
+    function getAnswerMap() {
+      return isWrongMode() ? state.sessionAnswers : state.answers;
+    }
+
+    function getCurrentIndex(ids) {
+      const key = activeKey();
+      let idx = state.positions[key] || 0;
+      if (ids.length === 0) return 0;
+      if (idx < 0) idx = 0;
+      if (idx >= ids.length) idx = ids.length - 1;
+      state.positions[key] = idx;
+      return idx;
+    }
+
+    function setCurrentIndex(idx) {
+      state.positions[activeKey()] = idx;
+      saveState();
+    }
+
+    function getOptionOrder(q) {
+      if (!state.shuffleOptions) {
+        return q.options.map((_, i) => i);
+      }
+      if (!optionOrderCache[q.id] || optionOrderCache[q.id].length !== q.options.length) {
+        optionOrderCache[q.id] = shuffleArr(q.options.map((_, i) => i));
+      }
+      return optionOrderCache[q.id];
+    }
+
+    function updateHeader() {
+      const correctCount = Object.values(state.answers).filter(a => a.correct).length;
+      const wrongCount = state.wrongIds.length;
+      document.getElementById('hdr-total').textContent = QUESTIONS.length;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('tab-wrong-badge').textContent = wrongCount;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.tab;
+        if (active) {
+          btn.className = 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]';
+        }
+      });
+
+      const badge = document.getElementById('tab-wrong-badge');
+      if (state.tab === 'wrong') {
+        badge.className = 'px-1.5 py-0.5 rounded-full text-xs tabular-nums font-semibold bg-[var(--primary-foreground)] text-[var(--primary)]';
+      } else {
+        badge.className = 'px-1.5 py-0.5 rounded-full text-xs tabular-nums font-semibold badge-error';
+      }
+    }
+
+    function toggleWrongId(qId, shouldHave) {
+      const idx = state.wrongIds.indexOf(qId);
+      if (shouldHave && idx === -1) state.wrongIds.push(qId);
+      if (!shouldHave && idx !== -1) state.wrongIds.splice(idx, 1);
+    }
+
+    function toggleBookmark(qId) {
+      const idx = state.bookmarks.indexOf(qId);
+      if (idx === -1) {
+        state.bookmarks.push(qId);
+        showToast('Đã đánh dấu câu hỏi');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('Đã bỏ đánh dấu');
+      }
+      saveState();
+  
+    render();
+    }
+
+    function handleSelectOption(q, origIdx) {
+      const ansMap = getAnswerMap();
+      if (ansMap[q.id]) return; // already answered
+
+      const isCorrect = origIdx === q.answerIndex;
+      ansMap[q.id] = { chosenIdx: origIdx, correct: isCorrect };
+
+      if (isWrongMode()) {
+        if (isCorrect) {
+          // Update main answer record as corrected
+          state.answers[q.id] = { chosenIdx: origIdx, correct: true };
+          if (state.autoRemoveWrong) {
+            toggleWrongId(q.id, false);
+          }
+        } else {
+          state.answers[q.id] = { chosenIdx: origIdx, correct: false };
+          toggleWrongId(q.id, true);
+        }
+      } else {
+        if (isCorrect) {
+          // If previously wrong, optionally clear from wrong list
+          if (state.autoRemoveWrong) toggleWrongId(q.id, false);
+        } else {
+          toggleWrongId(q.id, true);
+        }
+      }
+
+      saveState();
+      updateHeader();
+      renderQuizView();
+    }
+
+    function redoCurrentQuestion(qId) {
+      const ansMap = getAnswerMap();
+      delete ansMap[qId];
+      if (state.shuffleOptions) {
+        delete optionOrderCache[qId];
+      }
+      saveState();
+      renderQuizView();
+    }
+
+    function resetCurrentScope() {
+      const chId = activeChapterFilter();
+      if (isWrongMode()) {
+        state.sessionAnswers = {};
+        wrongSessionIds = null;
+        setCurrentIndex(0);
+        showSummary = false;
+        confirmReset = false;
+        optionOrderCache = {};
+        showToast('Đã làm mới lượt làm lại câu sai');
+        render();
+        return;
+      }
+      const ids = buildBaseIds('quiz', chId);
+      ids.forEach(id => {
+        delete state.answers[id];
+        delete optionOrderCache[id];
+      });
+      if (chId === 0) {
+        state.wrongIds = [];
+      } else {
+        const idSet = new Set(ids);
+        state.wrongIds = state.wrongIds.filter(id => !idSet.has(id));
+      }
+      delete state.orders[activeKey()];
+      setCurrentIndex(0);
+      showSummary = false;
+      confirmReset = false;
+      saveState();
+      showToast(chId === 0 ? 'Đã đặt lại toàn bộ tiến độ' : `Đã đặt lại Chương ${chId}`);
+      render();
+    }
+
+    function renderQuizView() {
+      const container = document.getElementById('view-quiz');
+      const ids = getActiveIds();
+      const chId = activeChapterFilter();
+      const ansMap = getAnswerMap();
+      const wrongMode = isWrongMode();
+
+      // Chapter options
+      const chOptionsHtml = wrongMode
+        ? `<option value="0"${chId === 0 ? ' selected' : ''}>Tất cả câu sai (${state.wrongIds.length})</option>` +
+          CHAPTERS.map(c => {
+            const cnt = QUESTIONS.filter(q => q.chapterId === c.id && state.wrongIds.includes(q.id)).length;
+            return `<option value="${c.id}"${chId === c.id ? ' selected' : ''}${cnt === 0 ? ' disabled' : ''}>${escapeHtml(c.code)}: ${escapeHtml(c.name)} (${cnt})</option>`;
+          }).join('')
+        : `<option value="0"${chId === 0 ? ' selected' : ''}>Tất cả các chương (${QUESTIONS.length} câu)</option>` +
+          CHAPTERS.map(c => `<option value="${c.id}"${chId === c.id ? ' selected' : ''}>${escapeHtml(c.code)}: ${escapeHtml(c.name)} (${c.count} câu)</option>`).join('');
+
+      // Controls Bar
+      const controlsHtml = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="chapter-select" aria-label="Chọn chương"
+              class="flex-1 min-w-[180px] bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs sm:text-sm outline-none focus:border-[var(--primary)]">
+              ${chOptionsHtml}
+            </select>
+            <button id="btn-grid" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--accent)] flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v4H4zM10 6h4v4h-4zM16 6h4v4h-4zM4 14h4v4H4zM10 14h4v4h-4zM16 14h4v4h-4z"/></svg>
+              <span>Danh sách</span>
+            </button>
+            <button id="btn-toggle-settings" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] ${state.showSettings ? 'bg-[var(--accent)] border-[var(--primary)] text-[var(--foreground)]' : 'bg-[var(--content)] text-[var(--muted-foreground)]'} hover:bg-[var(--accent)] flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              <span>Tùy chọn</span>
+            </button>
+          </div>
+          ${state.showSettings ? `
+          <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <label class="flex items-center gap-1.5 text-[var(--foreground)] cursor-pointer select-none">
+                <input id="opt-shuffle-q" type="checkbox" ${state.shuffleQuestions ? 'checked' : ''} class="accent-[var(--primary)]" />
+                Trộn thứ tự câu
+              </label>
+              <label class="flex items-center gap-1.5 text-[var(--foreground)] cursor-pointer select-none">
+                <input id="opt-shuffle-a" type="checkbox" ${state.shuffleOptions ? 'checked' : ''} class="accent-[var(--primary)]" />
+                Trộn đáp án A–D
+              </label>
+              <label class="flex items-center gap-1.5 text-[var(--foreground)] cursor-pointer select-none">
+                <input id="opt-auto-remove" type="checkbox" ${state.autoRemoveWrong ? 'checked' : ''} class="accent-[var(--primary)]" />
+                Bỏ khỏi câu sai khi trả lời đúng
+              </label>
+            </div>
+            <div>
+              ${confirmReset ? `
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="text-[var(--muted-foreground)]">${wrongMode ? 'Làm mới lượt này?' : 'Xóa kết quả phần này?'}</span>
+                  <button id="btn-reset-yes" class="px-2 py-1 rounded bg-[var(--error)] text-white font-medium">Xác nhận</button>
+                  <button id="btn-reset-no" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--foreground)]">Hủy</button>
+                </span>
+              ` : `
+                <button id="btn-reset-ask" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)] hover:border-[var(--error)]">
+                  ${wrongMode ? 'Làm mới lượt này' : 'Đặt lại tiến độ'}
+                </button>
+              `}
+            </div>
+          </div>
+          ` : ''}
+        </section>
+      `;
+
+      // Empty state for wrong-redo mode
+      if (ids.length === 0) {
+        container.innerHTML = controlsHtml + `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-3 fade-in">
+            <div class="w-12 h-12 rounded-full badge-success mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">
+              ${wrongMode ? 'Tuyệt vời! Không có câu sai nào.' : 'Không có câu hỏi nào.'}
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md mx-auto">
+              ${wrongMode
+                ? (chId === 0
+                    ? 'Khi bạn trả lời sai ở chế độ Luyện tập, những câu đó sẽ tự động được gom vào đây để bạn ôn lại cho tới khi thuộc.'
+                    : 'Bạn không còn câu sai nào trong chương này. Hãy chọn "Tất cả câu sai" hoặc quay lại Luyện tập.')
+                : 'Hãy chọn một chương khác để bắt đầu ôn tập.'}
+            </p>
+            <div class="pt-1 flex justify-center gap-2">
+              ${wrongMode && chId !== 0 ? `<button id="btn-all-wrong" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--accent)]">Xem tất cả câu sai</button>` : ''}
+              <button id="btn-go-quiz" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+                Quay lại Luyện tập
+              </button>
+            </div>
+          </section>
+        `;
+        bindQuizControls(ids);
+        return;
+      }
+
+      // Compute progress metrics for current set
+      const answeredCount = ids.filter(id => ansMap[id]).length;
+      const correctCount = ids.filter(id => ansMap[id] && ansMap[id].correct).length;
+      const wrongCount = ids.filter(id => ansMap[id] && !ansMap[id].correct).length;
+      const pctDone = Math.round((answeredCount / ids.length) * 100);
+      const pctCorrect = ids.length ? Math.round((correctCount / ids.length) * 100) : 0;
+      const pctWrong = ids.length ? Math.round((wrongCount / ids.length) * 100) : 0;
+
+      // Summary screen
+      if (showSummary) {
+        const acc = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0;
+        container.innerHTML = controlsHtml + `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 sm:p-8 text-center space-y-4 fade-in">
+            <h2 class="text-lg font-semibold text-[var(--foreground)]">
+              ${wrongMode ? 'Kết quả lượt làm lại câu sai' : 'Tổng kết phiên ôn tập'}
+            </h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              ${chId === 0 ? (wrongMode ? 'Tất cả câu sai' : 'Tất cả 7 chương') : escapeHtml(CHAPTER_MAP[chId].title)}
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-xl mx-auto">
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+                <div class="text-lg font-semibold tabular-nums">${answeredCount}/${ids.length}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Đã trả lời</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+                <div class="text-lg font-semibold tabular-nums" style="color: var(--success);">${correctCount}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Trả lời đúng</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+                <div class="text-lg font-semibold tabular-nums" style="color: var(--error);">${wrongCount}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Trả lời sai</div>
+              </div>
+              <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3">
+                <div class="text-lg font-semibold tabular-nums" style="color: var(--primary);">${acc}%</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Chính xác</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button id="btn-back-to-q" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--accent)]">
+                Xem lại câu hỏi
+              </button>
+              ${state.wrongIds.length > 0 ? `
+                <button id="btn-summary-redo-wrong" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--error)] text-white">
+                  Làm lại ${state.wrongIds.length} câu sai
+                </button>
+              ` : ''}
+              <button id="btn-summary-restart" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+                ${wrongMode ? 'Tiếp tục làm lại' : 'Làm lại từ đầu'}
+              </button>
+            </div>
+          </section>
+        `;
+        bindQuizControls(ids);
+        return;
+      }
+
+      const idx = getCurrentIndex(ids);
+      const q = Q_MAP[ids[idx]];
+      const ch = CHAPTER_MAP[q.chapterId];
+      const ans = ansMap[q.id];
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const optOrder = getOptionOrder(q);
+
+      const optionsHtml = optOrder.map((origIdx, dispIdx) => {
+        const displayLetter = LETTERS[dispIdx];
+        const origText = q.options[origIdx];
+        let cls = 'opt-btn bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]';
+        let letterCls = 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]';
+        let trailIcon = '';
+
+        if (ans) {
+          if (origIdx === q.answerIndex) {
+            cls = 'opt-btn opt-correct text-[var(--foreground)]';
+            letterCls = 'border-[var(--success)] text-[var(--success)] bg-[var(--card)] font-semibold';
+            trailIcon = `<span class="shrink-0" style="color: var(--success);" aria-label="Đáp án đúng">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>`;
+          } else if (origIdx === ans.chosenIdx && !ans.correct) {
+            cls = 'opt-btn opt-wrong text-[var(--foreground)]';
+            letterCls = 'border-[var(--error)] text-[var(--error)] bg-[var(--card)] font-semibold';
+            trailIcon = `<span class="shrink-0" style="color: var(--error);" aria-label="Bạn chọn sai">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>`;
+          } else {
+            cls = 'opt-btn bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)] opacity-75';
+          }
+        }
+
+        return `
+          <button type="button" data-orig-idx="${origIdx}" ${ans ? 'disabled' : ''}
+            class="w-full text-left flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border ${cls}">
+            <span class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-medium mt-0.5 ${letterCls}">
+              ${displayLetter}
+            </span>
+            <span class="flex-1 text-sm sm:text-[15px] leading-relaxed pt-0.5">${escapeHtml(origText)}</span>
+            ${trailIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Feedback banner when answered
+      let feedbackHtml = '';
+      if (ans) {
+        const correctDispPos = optOrder.indexOf(q.answerIndex);
+        const correctDispLetter = LETTERS[correctDispPos];
+        const correctText = q.options[q.answerIndex];
+        if (ans.correct) {
+          feedbackHtml = `
+            <div class="rounded-xl border panel-correct p-3.5 space-y-1.5 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-sm font-semibold flex items-center gap-1.5" style="color: var(--success);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Chính xác!
+                </div>
+                ${wrongMode && state.autoRemoveWrong ? `<span class="text-xs px-2 py-0.5 rounded-full badge-success font-medium">Đã bỏ khỏi danh sách câu sai</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm text-[var(--foreground)]">
+                Đáp án đúng: <strong>${correctDispLetter}. ${escapeHtml(correctText)}</strong>
+              </div>
+              ${q.note ? `<div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">Ghi chú: ${escapeHtml(q.note)}</div>` : ''}
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="rounded-xl border panel-wrong p-3.5 space-y-1.5 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-sm font-semibold flex items-center gap-1.5" style="color: var(--error);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  Chưa đúng! Đã lưu vào mục "Làm lại câu sai".
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm text-[var(--foreground)]">
+                Đáp án đúng là: <strong style="color: var(--success);">${correctDispLetter}. ${escapeHtml(correctText)}</strong>
+              </div>
+              ${q.note ? `<div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">Ghi chú: ${escapeHtml(q.note)}</div>` : ''}
+            </div>
+          `;
+        }
+      }
+
+      const isLast = idx === ids.length - 1;
+
+      container.innerHTML = controlsHtml + `
+        <!-- Progress Strip -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+            <span class="font-medium text-[var(--foreground)]">
+              ${wrongMode ? '<span style="color: var(--error);">Ôn câu sai</span> &middot; ' : ''}Câu ${idx + 1} / ${ids.length}
+            </span>
+            <span class="text-[var(--muted-foreground)]">
+              Đã làm: ${answeredCount} (${pctDone}%) &middot;
+              <span style="color: var(--success);">${correctCount} đúng</span> &middot;
+              <span style="color: var(--error);">${wrongCount} sai</span>
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden flex border border-[var(--card-border)]">
+            <div style="width:${pctCorrect}%; background: var(--success);" class="h-full transition-all duration-200"></div>
+            <div style="width:${pctWrong}%; background: var(--error);" class="h-full transition-all duration-200"></div>
+          </div>
+        </section>
+
+        <!-- Question Card -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-md badge-primary font-medium">${escapeHtml(ch.code)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">
+                Câu gốc #${q.num}
+              </span>
+              ${state.wrongIds.includes(q.id) && !wrongMode ? `<span class="px-2 py-0.5 rounded-md badge-error font-medium">Đang trong câu sai</span>` : ''}
+            </div>
+            <button id="btn-bookmark" title="${isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu câu khó'}"
+              class="shrink-0 p-1.5 rounded-lg border border-[var(--card-border)] hover:bg-[var(--accent)]"
+              style="color: ${isBookmarked ? 'var(--warning)' : 'var(--muted-foreground)'};">
+              <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </button>
+          </div>
+
+          <h2 class="text-[15px] sm:text-base font-medium leading-relaxed text-[var(--foreground)]">
+            ${escapeHtml(q.q)}
+          </h2>
+
+          <div class="space-y-2.5" id="options-list">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+
+          <!-- Navigation Footer -->
+          <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+            <button id="btn-prev" ${idx === 0 ? 'disabled' : ''}
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Quay lại</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${ans ? `
+                <button id="btn-redo-one" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)]">
+                  Thử lại câu này
+                </button>
+              ` : ''}
+              <button id="btn-next"
+                class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 flex items-center gap-1.5">
+                <span>${isLast ? 'Xem kết quả' : 'Câu tiếp theo'}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="hidden sm:block text-xs text-[var(--muted-foreground)] text-center">
+            Mẹo phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">1–4</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">A–D</kbd> chọn đáp án &middot; <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">&larr;</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">&rarr;</kbd> chuyển câu
+          </p>
+        </article>
+      `;
+
+      bindQuizControls(ids);
+
+      // Bind answer buttons
+      container.querySelectorAll('[data-orig-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleSelectOption(q, parseInt(btn.dataset.origIdx, 10));
+        });
+      });
+
+      const prevBtn = document.getElementById('btn-prev');
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (idx > 0) {
+          setCurrentIndex(idx - 1);
+          renderQuizView();
+        }
+      });
+
+      const nextBtn = document.getElementById('btn-next');
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        if (idx < ids.length - 1) {
+          setCurrentIndex(idx + 1);
+          renderQuizView();
+        } else {
+          showSummary = true;
+          renderQuizView();
+        }
+      });
+
+      const redoOneBtn = document.getElementById('btn-redo-one');
+      if (redoOneBtn) redoOneBtn.addEventListener('click', () => redoCurrentQuestion(q.id));
+
+      const bmBtn = document.getElementById('btn-bookmark');
+      if (bmBtn) bmBtn.addEventListener('click', () => toggleBookmark(q.id));
+    }
+
+    function bindQuizControls(ids) {
+      const sel = document.getElementById('chapter-select');
+      if (sel) sel.addEventListener('change', () => {
+        const val = parseInt(sel.value, 10);
+        if (isWrongMode()) {
+          state.wrongChapterFilter = val;
+          state.sessionAnswers = {};
+          wrongSessionIds = null;
+        } else {
+          state.chapterFilter = val;
+        }
+        showSummary = false;
+        confirmReset = false;
+        saveState();
+        renderQuizView();
+      });
+
+      const gridBtn = document.getElementById('btn-grid');
+      if (gridBtn) gridBtn.addEventListener('click', () => openGridModal(ids));
+
+      const settingsBtn = document.getElementById('btn-toggle-settings');
+      if (settingsBtn) settingsBtn.addEventListener('click', () => {
+        state.showSettings = !state.showSettings;
+        confirmReset = false;
+        saveState();
+        renderQuizView();
+      });
+
+      const sq = document.getElementById('opt-shuffle-q');
+      if (sq) sq.addEventListener('change', () => {
+        state.shuffleQuestions = sq.checked;
+        if (isWrongMode()) {
+          wrongSessionIds = null;
+        } else {
+          delete state.orders[activeKey()];
+        }
+        setCurrentIndex(0);
+        showSummary = false;
+        saveState();
+        renderQuizView();
+      });
+
+      const sa = document.getElementById('opt-shuffle-a');
+      if (sa) sa.addEventListener('change', () => {
+        state.shuffleOptions = sa.checked;
+        optionOrderCache = {};
+        saveState();
+        renderQuizView();
+      });
+
+      const ar = document.getElementById('opt-auto-remove');
+      if (ar) ar.addEventListener('change', () => {
+        state.autoRemoveWrong = ar.checked;
+        saveState();
+        renderQuizView();
+      });
+
+      const rAsk = document.getElementById('btn-reset-ask');
+      if (rAsk) rAsk.addEventListener('click', () => { confirmReset = true; renderQuizView(); });
+      const rNo = document.getElementById('btn-reset-no');
+      if (rNo) rNo.addEventListener('click', () => { confirmReset = false; renderQuizView(); });
+      const rYes = document.getElementById('btn-reset-yes');
+      if (rYes) rYes.addEventListener('click', resetCurrentScope);
+
+      const allWrongBtn = document.getElementById('btn-all-wrong');
+      if (allWrongBtn) allWrongBtn.addEventListener('click', () => {
+        state.wrongChapterFilter = 0;
+        wrongSessionIds = null;
+        state.sessionAnswers = {};
+        saveState();
+        renderQuizView();
+      });
+
+      const goQuizBtn = document.getElementById('btn-go-quiz');
+      if (goQuizBtn) goQuizBtn.addEventListener('click', () => switchTab('quiz'));
+
+      const backToQ = document.getElementById('btn-back-to-q');
+      if (backToQ) backToQ.addEventListener('click', () => { showSummary = false; renderQuizView(); });
+
+      const sumRedoWrong = document.getElementById('btn-summary-redo-wrong');
+      if (sumRedoWrong) sumRedoWrong.addEventListener('click', () => {
+        state.wrongChapterFilter = 0;
+        wrongSessionIds = null;
+        state.sessionAnswers = {};
+        showSummary = false;
+        switchTab('wrong');
+      });
+
+      const sumRestart = document.getElementById('btn-summary-restart');
+      if (sumRestart) sumRestart.addEventListener('click', () => {
+        resetCurrentScope();
+      });
+    }
+
+    function openGridModal(ids) {
+      const modal = document.getElementById('grid-modal');
+      const body = document.getElementById('grid-body');
+      const sub = document.getElementById('grid-subtitle');
+      const ansMap = getAnswerMap();
+      const curIdx = getCurrentIndex(ids);
+
+      const chId = activeChapterFilter();
+      sub.textContent = (isWrongMode() ? 'Danh sách câu sai' : (chId === 0 ? 'Tất cả 7 chương' : CHAPTER_MAP[chId].title)) + ` · ${ids.length} câu`;
+
+      body.innerHTML = ids.map((id, i) => {
+        const a = ansMap[id];
+        const bm = state.bookmarks.includes(id);
+        let style = 'background: var(--content); border-color: var(--border); color: var(--foreground);';
+        if (a && a.correct) {
+          style = 'background: color-mix(in srgb, var(--success) 18%, var(--card)); border-color: var(--success); color: var(--success);';
+        } else if (a && !a.correct) {
+          style = 'background: color-mix(in srgb, var(--error) 18%, var(--card)); border-color: var(--error); color: var(--error);';
+        }
+        const curRing = i === curIdx ? 'outline: 2px solid var(--primary); outline-offset: 1px;' : '';
+        return `
+          <button data-jump="${i}" style="${style} ${curRing}"
+            class="relative h-9 rounded-lg border text-xs font-semibold tabular-nums hover:opacity-85">
+            ${i + 1}
+            ${bm ? `<span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full" style="background: var(--warning);"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      body.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCurrentIndex(parseInt(btn.dataset.jump, 10));
+          showSummary = false;
+          closeGridModal();
+          renderQuizView();
+        });
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGridModal() {
+      const modal = document.getElementById('grid-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderChaptersView() {
+      const container = document.getElementById('view-chapters');
+      const totalAns = Object.keys(state.answers).length;
+      const totalCor = Object.values(state.answers).filter(a => a.correct).length;
+      const totalWrongList = state.wrongIds.length;
+      const overallPct = Math.round((totalAns / QUESTIONS.length) * 100);
+      const overallAcc = totalAns ? Math.round((totalCor / totalAns) * 100) : 0;
+
+      const cards = CHAPTERS.map(ch => {
+        const qs = QUESTIONS.filter(q => q.chapterId === ch.id);
+        const ansCnt = qs.filter(q => state.answers[q.id]).length;
+        const corCnt = qs.filter(q => state.answers[q.id] && state.answers[q.id].correct).length;
+        const wrongListCnt = qs.filter(q => state.wrongIds.includes(q.id)).length;
+        const pct = Math.round((ansCnt / qs.length) * 100);
+        const pctCor = Math.round((corCnt / qs.length) * 100);
+        const pctWr = Math.round(((ansCnt - corCnt) / qs.length) * 100);
+        const acc = ansCnt ? Math.round((corCnt / ansCnt) * 100) : 0;
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md badge-primary">${escapeHtml(ch.code)}</span>
+                <span class="text-xs tabular-nums text-[var(--muted-foreground)]">${qs.length} câu</span>
+              </div>
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(ch.name)}</h3>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs tabular-nums text-[var(--muted-foreground)]">
+                <span>Tiến độ: ${ansCnt}/${qs.length} (${pct}%)</span>
+                <span>Chính xác: ${ansCnt ? acc + '%' : '—'}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden flex border border-[var(--card-border)]">
+                <div style="width:${pctCor}%; background: var(--success);" class="h-full"></div>
+                <div style="width:${pctWr}%; background: var(--error);" class="h-full"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1 mt-auto">
+              <button data-start-ch="${ch.id}"
+                class="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95">
+                ${ansCnt > 0 && ansCnt < qs.length ? 'Học tiếp' : (ansCnt === qs.length ? 'Xem lại' : 'Bắt đầu')}
+              </button>
+              ${wrongListCnt > 0 ? `
+                <button data-wrong-ch="${ch.id}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium badge-error border border-transparent hover:opacity-85 tabular-nums">
+                  ${wrongListCnt} câu sai
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Tổng quan toàn bộ đề cương</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Đã làm ${totalAns}/${QUESTIONS.length} câu (${overallPct}%) &middot; Chính xác ${totalAns ? overallAcc + '%' : '—'} &middot; ${state.bookmarks.length} đánh dấu
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-start-ch="0" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+                Làm tất cả ${QUESTIONS.length} câu
+              </button>
+              ${totalWrongList > 0 ? `
+                <button data-wrong-ch="0" class="px-3 py-1.5 rounded-lg text-xs font-medium badge-error">
+                  Làm lại ${totalWrongList} câu sai
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden flex border border-[var(--card-border)]">
+            <div style="width:${Math.round((totalCor / QUESTIONS.length) * 100)}%; background: var(--success);" class="h-full"></div>
+            <div style="width:${Math.round(((totalAns - totalCor) / QUESTIONS.length) * 100)}%; background: var(--error);" class="h-full"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${cards}
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">Lưu ý về dữ liệu từ file PDF:</strong>
+          File gốc có tổng cộng <strong>275 câu hỏi</strong> chia trong 7 chương (trang 11–13 trống; Chương 1 đánh số từ 1 đến 51 nhưng khuyết số 22; câu 29 Chương 4 chỉ có 3 đáp án A–C vì D bị trống).
+          Ở Chương 4, câu 39 có đánh dấu <code>*D</code>, còn câu 38 và 40 chưa được in đậm trong PDF gốc nên đã được đối chiếu theo ma trận SWOT (WO và ST) kèm ghi chú ngay trong đáp án.
+        </section>
+      `;
+
+      container.querySelectorAll('[data-start-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.chapterFilter = parseInt(btn.dataset.startCh, 10);
+          showSummary = false;
+          switchTab('quiz');
+        });
+      });
+
+      container.querySelectorAll('[data-wrong-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.wrongChapterFilter = parseInt(btn.dataset.wrongCh, 10);
+          state.sessionAnswers = {};
+          wrongSessionIds = null;
+          showSummary = false;
+          switchTab('wrong');
+        });
+      });
+    }
+
+    function getFilteredBrowseQuestions() {
+      const queryNorm = stripAccents(state.browseQuery.trim());
+      return QUESTIONS.filter(q => {
+        if (state.browseChapter !== 0 && q.chapterId !== state.browseChapter) return false;
+        if (state.browseFilter === 'wrong' && !state.wrongIds.includes(q.id)) return false;
+        if (state.browseFilter === 'bookmark' && !state.bookmarks.includes(q.id)) return false;
+        if (queryNorm) {
+          const hay = stripAccents(q.q + ' ' + q.options.join(' ') + ' ' + q.note);
+          if (!hay.includes(queryNorm)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBrowseList() {
+      const filtered = getFilteredBrowseQuestions();
+      const shown = filtered.slice(0, state.browseLimit);
+      const countEl = document.getElementById('browse-count');
+      const listEl = document.getElementById('browse-list');
+      const moreWrap = document.getElementById('browse-more-wrap');
+      if (!listEl) return;
+
+      if (countEl) {
+        countEl.textContent = `Hiển thị ${shown.length} / ${filtered.length} câu hỏi`;
+      }
+
+      listEl.innerHTML = shown.length === 0
+        ? `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">Không tìm thấy câu hỏi phù hợp.</div>`
+        : shown.map(q => {
+            const ch = CHAPTER_MAP[q.chapterId];
+            const isWr = state.wrongIds.includes(q.id);
+            const isBm = state.bookmarks.includes(q.id);
+            return `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="px-2 py-0.5 rounded badge-primary font-medium">${escapeHtml(ch.code)}</span>
+                    <span class="text-[var(--muted-foreground)]">Câu ${q.num}</span>
+                    ${isWr ? `<span class="px-1.5 py-0.5 rounded badge-error font-medium">Câu sai</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button data-browse-bm="${q.id}" title="Đánh dấu" class="p-1 rounded hover:bg-[var(--accent)]" style="color: ${isBm ? 'var(--warning)' : 'var(--muted-foreground)'};">
+                      <svg class="w-4 h-4" fill="${isBm ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    </button>
+                    <button data-jump-quiz="${q.id}" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)]">
+                      Làm câu này
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm font-medium text-[var(--foreground)] leading-relaxed">${escapeHtml(q.q)}</p>
+                <div class="grid grid-cols-1 gap-1.5">
+                  ${q.options.map((opt, i) => {
+                    const isAns = i === q.answerIndex;
+                    const showAns = !state.hideBrowseAnswers && isAns;
+                    return `
+                      <div class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border ${showAns ? 'panel-correct font-semibold text-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)]'}">
+                        <span class="mr-1.5">${LETTERS[i]}.</span>${escapeHtml(opt)}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                ${state.hideBrowseAnswers ? `
+                  <button data-reveal="${q.id}" class="text-xs font-medium text-[var(--link)] hover:underline">Hiện đáp án</button>
+                  <div id="reveal-${q.id}" class="hidden text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border panel-correct text-[var(--foreground)]">
+                    Đáp án đúng: <strong>${LETTERS[q.answerIndex]}. ${escapeHtml(q.options[q.answerIndex])}</strong>
+                    ${q.note ? `<div class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(q.note)}</div>` : ''}
+                  </div>
+                ` : (q.note ? `<div class="text-xs text-[var(--muted-foreground)] px-2.5 py-1.5 rounded-lg border panel-note">Ghi chú: ${escapeHtml(q.note)}</div>` : '')}
+              </article>
+            `;
+          }).join('');
+
+      if (moreWrap) {
+        if (filtered.length > shown.length) {
+          moreWrap.innerHTML = `
+            <button id="btn-load-more" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--accent)]">
+              Xem thêm ${Math.min(40, filtered.length - shown.length)} câu nữa
+            </button>
+          `;
+          document.getElementById('btn-load-more').addEventListener('click', () => {
+            state.browseLimit += 40;
+            renderBrowseList();
+          });
+        } else {
+          moreWrap.innerHTML = '';
+        }
+      }
+
+      listEl.querySelectorAll('[data-reveal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById('reveal-' + btn.dataset.reveal);
+          if (box) {
+            box.classList.toggle('hidden');
+            btn.textContent = box.classList.contains('hidden') ? 'Hiện đáp án' : 'Ẩn đáp án';
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-browse-bm]').forEach(btn => {
+        btn.addEventListener('click', () => toggleBookmark(parseInt(btn.dataset.browseBm, 10)));
+      });
+
+      listEl.querySelectorAll('[data-jump-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = parseInt(btn.dataset.jumpQuiz, 10);
+          const q = Q_MAP[qId];
+          state.tab = 'quiz';
+          state.chapterFilter = q.chapterId;
+          const ids = buildBaseIds('quiz', q.chapterId);
+          state.shuffleQuestions = false;
+          state.positions[`quiz:${q.chapterId}`] = Math.max(0, ids.indexOf(qId));
+          showSummary = false;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderBrowseView() {
+      const container = document.getElementById('view-browse');
+
+      container.innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <input id="browse-search" type="search" value="${escapeHtml(state.browseQuery)}"
+              placeholder="Tìm câu hỏi hoặc đáp án (có thể gõ không dấu)..."
+              class="flex-1 min-w-[200px] bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-[var(--primary)] placeholder:text-[var(--placeholder)]" />
+            <select id="browse-ch" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs sm:text-sm outline-none">
+              <option value="0"${state.browseChapter === 0 ? ' selected' : ''}>Tất cả chương</option>
+              ${CHAPTERS.map(c => `<option value="${c.id}"${state.browseChapter === c.id ? ' selected' : ''}>${escapeHtml(c.code)} (${c.count})</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              ${[['all', 'Tất cả'], ['wrong', `Câu sai (${state.wrongIds.length})`], ['bookmark', `Đánh dấu (${state.bookmarks.length})`]].map(([val, label]) => `
+                <button data-bf="${val}" class="px-2.5 py-1 rounded-md border font-medium ${state.browseFilter === val ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--accent)]'}">
+                  ${label}
+                </button>
+              `).join('')}
+            </div>
+            <label class="flex items-center gap-1.5 text-[var(--foreground)] cursor-pointer select-none">
+              <input id="browse-hide-ans" type="checkbox" ${state.hideBrowseAnswers ? 'checked' : ''} class="accent-[var(--primary)]" />
+              Ẩn đáp án (tự nhẩm)
+            </label>
+          </div>
+          <div id="browse-count" class="text-xs text-[var(--muted-foreground)]"></div>
+        </section>
+
+        <section class="space-y-2.5" id="browse-list"></section>
+        <div id="browse-more-wrap" class="text-center pt-1"></div>
+      `;
+
+      renderBrowseList();
+
+      const search = document.getElementById('browse-search');
+      if (search) {
+        search.addEventListener('input', () => {
+          state.browseQuery = search.value;
+          state.browseLimit = 40;
+          renderBrowseList();
+        });
+      }
+
+      const bch = document.getElementById('browse-ch');
+      if (bch) bch.addEventListener('change', () => {
+        state.browseChapter = parseInt(bch.value, 10);
+        state.browseLimit = 40;
+        renderBrowseList();
+      });
+
+      container.querySelectorAll('[data-bf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.browseFilter = btn.dataset.bf;
+          state.browseLimit = 40;
+          renderBrowseView();
+        });
+      });
+
+      const hideAns = document.getElementById('browse-hide-ans');
+      if (hideAns) hideAns.addEventListener('change', () => {
+        state.hideBrowseAnswers = hideAns.checked;
+        saveState();
+        renderBrowseList();
+      });
+    }
+
+    function switchTab(tab) {
+      if (tab === 'wrong' && state.tab !== 'wrong') {
+        wrongSessionIds = null;
+        state.sessionAnswers = {};
+        state.positions[`wrong:${state.wrongChapterFilter}`] = 0;
+      }
+      state.tab = tab;
+      showSummary = false;
+      confirmReset = false;
+      saveState();
+      render();
+    }
+
+    function render() {
+      updateHeader();
+      const vQuiz = document.getElementById('view-quiz');
+      const vCh = document.getElementById('view-chapters');
+      const vBr = document.getElementById('view-browse');
+
+      vQuiz.classList.add('hidden');
+      vCh.classList.add('hidden');
+      vBr.classList.add('hidden');
+
+      if (state.tab === 'quiz' || state.tab === 'wrong') {
+        vQuiz.classList.remove('hidden');
+        renderQuizView();
+      } else if (state.tab === 'chapters') {
+        vCh.classList.remove('hidden');
+        renderChaptersView();
+      } else if (state.tab === 'browse') {
+        vBr.classList.remove('hidden');
+        renderBrowseView();
+      }
+    }
+
+    // Bind nav tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Modal close handlers
+    document.getElementById('grid-close').addEventListener('click', closeGridModal);
+    document.getElementById('grid-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'grid-modal') closeGridModal();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (state.tab !== 'quiz' && state.tab !== 'wrong') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('grid-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeGridModal();
+        return;
+      }
+      const ids = getActiveIds();
+      if (!ids.length || showSummary) return;
+      const idx = getCurrentIndex(ids);
+      const q = Q_MAP[ids[idx]];
+      const optOrder = getOptionOrder(q);
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowleft') {
+        if (idx > 0) { setCurrentIndex(idx - 1); renderQuizView(); }
+      } else if (key === 'arrowright') {
+        if (idx < ids.length - 1) { setCurrentIndex(idx + 1); renderQuizView(); }
+        else { showSummary = true; renderQuizView(); }
+      } else if (key === 'enter' && getAnswerMap()[q.id]) {
+        if (idx < ids.length - 1) { setCurrentIndex(idx + 1); renderQuizView(); }
+        else { showSummary = true; renderQuizView(); }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        const pos = parseInt(key, 10) - 1;
+        if (pos < optOrder.length) handleSelectOption(q, optOrder[pos]);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        const pos = ['a', 'b', 'c', 'd'].indexOf(key);
+        if (pos < optOrder.length) handleSelectOption(q, optOrder[pos]);
+      }
+    });
+
+
+    (function(){
+      try {
+        const saved = localStorage.getItem('qth_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch(e){}
+      const tb = document.getElementById('theme-toggle');
+      if (tb) {
+        const sync = () => { tb.textContent = document.documentElement.classList.contains('dark') ? '☀️ Sáng' : '🌙 Tối'; };
+        sync();
+        tb.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('qth_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch(e){}
+          sync();
+        });
+      }
+    })();
+    render();
+  })();
+  </script>
+</body>
+</html>
